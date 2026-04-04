@@ -1,0 +1,147 @@
+<!-- Hero / System Health -->
+<section class="bg-surface-container-low rounded-xl p-8 flex flex-col md:flex-row justify-between items-start md:items-center relative overflow-hidden mb-8">
+  <div class="z-10">
+    <h1 class="text-3xl font-headline font-extrabold text-primary mb-2 tracking-tighter">
+      {{ hasActiveJobs() ? 'Processing Active' : 'System Nominal' }}
+    </h1>
+    <p class="text-secondary text-sm max-w-md">
+      {{ stats().processing }} batch{{ stats().processing !== 1 ? 'es' : '' }} processing ·
+      {{ stats().pending }} pending ·
+      {{ stats().completed }} completed
+    </p>
+  </div>
+  <div class="mt-6 md:mt-0 z-10 flex items-center gap-6">
+    <a routerLink="/upload"
+       class="primary-gradient text-on-primary px-6 py-3 rounded-xl font-headline font-bold shadow-lg shadow-primary/20 flex items-center gap-2 hover:opacity-90 transition-all active:scale-[0.98] text-sm">
+      <span class="material-symbols-outlined text-lg">add</span>
+      New Batch
+    </a>
+  </div>
+  <div class="absolute right-0 top-0 w-64 h-full bg-gradient-to-l from-primary/5 to-transparent pointer-events-none"></div>
+</section>
+
+<!-- Stats -->
+<section class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+  <div class="bg-surface-container-lowest p-6 rounded-xl ghost-border">
+    <div class="flex justify-between items-start mb-4">
+      <span class="material-symbols-outlined text-primary bg-primary-fixed p-2 rounded-lg">analytics</span>
+    </div>
+    <p class="text-xs font-medium text-on-surface-variant uppercase tracking-widest mb-1">Total Batches</p>
+    <p class="text-3xl font-headline font-extrabold text-primary">{{ stats().total }}</p>
+  </div>
+  <div class="bg-surface-container-lowest p-6 rounded-xl ghost-border">
+    <div class="flex justify-between items-start mb-4">
+      <span class="material-symbols-outlined text-tertiary bg-tertiary-fixed p-2 rounded-lg">verified</span>
+      @if (stats().completed > 0) {
+        <span class="text-[10px] font-bold text-tertiary bg-tertiary-fixed-dim/30 px-2 py-0.5 rounded-full">Done</span>
+      }
+    </div>
+    <p class="text-xs font-medium text-on-surface-variant uppercase tracking-widest mb-1">Completed</p>
+    <p class="text-3xl font-headline font-extrabold text-primary">{{ stats().completed }}</p>
+  </div>
+  <div class="bg-surface-container-lowest p-6 rounded-xl ghost-border">
+    <div class="flex justify-between items-start mb-4">
+      <span class="material-symbols-outlined text-on-tertiary-fixed-variant bg-tertiary-fixed-dim p-2 rounded-lg">progress_activity</span>
+      @if (hasActiveJobs()) {
+        <span class="text-[10px] font-bold text-on-tertiary-fixed-variant bg-tertiary-fixed-dim px-2 py-0.5 rounded-full">Active</span>
+      }
+    </div>
+    <p class="text-xs font-medium text-on-surface-variant uppercase tracking-widest mb-1">In Progress</p>
+    <p class="text-3xl font-headline font-extrabold text-primary">{{ stats().processing + stats().pending }}</p>
+  </div>
+  <div class="bg-surface-container-lowest p-6 rounded-xl ghost-border">
+    <div class="flex justify-between items-start mb-4">
+      <span class="material-symbols-outlined text-error bg-error-container p-2 rounded-lg">error</span>
+      @if (stats().failed > 0) {
+        <span class="text-[10px] font-bold text-error bg-error-container/30 px-2 py-0.5 rounded-full">Needs attention</span>
+      }
+    </div>
+    <p class="text-xs font-medium text-on-surface-variant uppercase tracking-widest mb-1">Failed</p>
+    <p class="text-3xl font-headline font-extrabold text-primary">{{ stats().failed }}</p>
+  </div>
+</section>
+
+<!-- Recent Batches -->
+<div class="bg-surface-container-lowest rounded-xl ghost-border overflow-hidden">
+  <div class="px-6 py-5 border-b border-outline-variant/10 flex items-center justify-between bg-surface-container-low/50">
+    <h2 class="font-headline font-bold text-on-surface">Recent Batches</h2>
+    <a routerLink="/upload"
+       class="text-xs font-bold text-primary hover:underline flex items-center gap-1">
+      <span class="material-symbols-outlined text-sm">add</span>
+      New batch
+    </a>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left">
+      <thead class="bg-surface-container-low">
+        <tr class="text-[10px] font-bold text-secondary uppercase tracking-widest">
+          <th class="px-6 py-4">Batch ID</th>
+          <th class="px-6 py-4">Template</th>
+          <th class="px-6 py-4">Status</th>
+          <th class="px-6 py-4">Progress</th>
+          <th class="px-6 py-4">Created</th>
+          <th class="px-6 py-4"></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        @for (batch of batches(); track batch.id) {
+          <tr class="hover:bg-surface-container-low/50 transition-colors">
+            <td class="px-6 py-4">
+              <span class="font-mono text-xs font-bold text-on-surface">{{ batch.id }}</span>
+            </td>
+            <td class="px-6 py-4">
+              <span class="text-sm text-on-surface-variant">{{ batch.templateName }}</span>
+            </td>
+            <td class="px-6 py-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest"
+                    [class]="statusPillClass(batch.status)">
+                <span class="material-symbols-outlined text-[12px]"
+                      [class.animate-spin]="batch.status === 'processing'">
+                  {{ statusIcon(batch.status) }}
+                </span>
+                {{ batch.status }}
+              </span>
+            </td>
+            <td class="px-6 py-4 min-w-[140px]">
+              <div class="flex items-center gap-3">
+                <div class="flex-1 h-1.5 bg-outline-variant/20 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-500"
+                       [class]="batch.status === 'failed' ? 'bg-error' : batch.status === 'processing' ? 'shimmer' : 'bg-tertiary'"
+                       [style.width.%]="progressPercent(batch)">
+                  </div>
+                </div>
+                <span class="text-xs font-mono text-on-surface-variant shrink-0">
+                  {{ batch.processedDocuments }}/{{ batch.totalDocuments }}
+                </span>
+              </div>
+            </td>
+            <td class="px-6 py-4">
+              <span class="text-xs text-on-surface-variant">{{ relativeTime(batch.createdAt) }}</span>
+            </td>
+            <td class="px-6 py-4 text-right">
+              <button class="p-1.5 rounded-lg hover:bg-surface-container-high transition-colors text-on-surface-variant"
+                      title="View batch details">
+                <span class="material-symbols-outlined text-lg">chevron_right</span>
+              </button>
+            </td>
+          </tr>
+        }
+
+        @empty {
+          <tr>
+            <td colspan="6" class="px-6 py-16 text-center">
+              <div class="flex flex-col items-center gap-3">
+                <span class="material-symbols-outlined text-4xl text-outline">inbox</span>
+                <p class="font-headline font-bold text-on-surface-variant">No batches yet</p>
+                <a routerLink="/upload"
+                   class="text-sm font-semibold text-primary hover:underline">Create your first batch →</a>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+

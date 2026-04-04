@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | The Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "tertiary-container": "#005f57",
+                "background": "#f8f9fa",
+                "tertiary": "#00453f",
+                "surface-variant": "#e1e3e4",
+                "error": "#ba1a1a",
+                "on-tertiary-fixed-variant": "#005049",
+                "on-primary-fixed": "#001f28",
+                "surface-bright": "#f8f9fa",
+                "surface-container-lowest": "#ffffff",
+                "on-primary-container": "#8fd2ed",
+                "inverse-primary": "#8dd0ea",
+                "inverse-on-surface": "#f0f1f2",
+                "tertiary-fixed-dim": "#66d9cc",
+                "outline-variant": "#bfc8cc",
+                "error-container": "#ffdad6",
+                "primary-fixed": "#b8eaff",
+                "outline": "#70787d",
+                "on-secondary-container": "#4e6874",
+                "surface-dim": "#d9dadb",
+                "surface-container": "#edeeef",
+                "secondary-container": "#cbe7f5",
+                "surface": "#f8f9fa",
+                "secondary-fixed-dim": "#afcbd8",
+                "on-error": "#ffffff",
+                "on-tertiary-fixed": "#00201d",
+                "primary-container": "#005c73",
+                "primary-fixed-dim": "#8dd0ea",
+                "on-error-container": "#93000a",
+                "secondary-fixed": "#cbe7f5",
+                "on-background": "#191c1d",
+                "on-secondary": "#ffffff",
+                "secondary": "#48626e",
+                "surface-tint": "#18667e",
+                "on-tertiary-container": "#68dbce",
+                "on-tertiary": "#ffffff",
+                "on-primary-fixed-variant": "#004d61",
+                "on-surface": "#191c1d",
+                "on-primary": "#ffffff",
+                "surface-container-low": "#f3f4f5",
+                "on-surface-variant": "#40484c",
+                "on-secondary-fixed": "#021f29",
+                "on-secondary-fixed-variant": "#304a55",
+                "primary": "#004355",
+                "tertiary-fixed": "#84f5e8",
+                "surface-container-high": "#e7e8e9",
+                "inverse-surface": "#2e3132",
+                "surface-container-highest": "#e1e3e4"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+              },
+              "fontFamily": {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(24px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #004355 0%, #005c73 100%);
+        }
+        .architectural-grid {
+            background-image: radial-gradient(#bfc8cc 0.5px, transparent 0.5px);
+            background-size: 32px 32px;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface overflow-hidden">
+<main class="min-h-screen w-full flex items-center justify-center architectural-grid relative">
+<!-- Abstract Architectural Accents -->
+<div class="absolute top-0 right-0 w-1/3 h-full bg-surface-container-low/50 -skew-x-12 transform origin-top translate-x-20 border-l border-outline-variant/10"></div>
+<div class="absolute bottom-0 left-0 w-1/4 h-2/3 bg-surface-container/30 skew-x-6 transform origin-bottom -translate-x-10 border-r border-outline-variant/10"></div>
+<!-- Login Container -->
+<div class="relative z-10 w-full max-w-md px-6">
+<!-- Branding -->
+<div class="mb-12 flex flex-col items-center">
+<div class="mb-4 p-3 bg-primary-container text-on-primary-container rounded-xl shadow-lg">
+<span class="material-symbols-outlined text-3xl" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<h1 class="font-headline font-extrabold text-3xl tracking-tighter text-primary uppercase">The Ledger</h1>
+<p class="text-on-surface-variant font-medium mt-2">Precise Document Intelligence</p>
+</div>
+<!-- Login Card -->
+<div class="glass-panel p-10 rounded-xl shadow-[0_32px_64px_-12px_rgba(25,28,29,0.08)] border border-outline-variant/15">
+<form class="space-y-6">
+<div class="space-y-1">
+<label class="font-label text-sm font-semibold text-on-surface-variant tracking-wide" for="email">Work Email</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-low border-none rounded-lg py-3 px-4 focus:ring-2 focus:ring-primary/20 transition-all text-on-surface placeholder:text-outline/50 font-body" id="email" placeholder="name@company.com" type="email"/>
+<div class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-focus-within:w-full transition-all duration-300"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between">
+<label class="font-label text-sm font-semibold text-on-surface-variant tracking-wide" for="password">Password</label>
+<a class="text-xs font-semibold text-primary hover:text-primary-container transition-colors" href="#">Forgot Credentials?</a>
+</div>
+<div class="relative group">
+<input class="w-full bg-surface-container-low border-none rounded-lg py-3 px-4 focus:ring-2 focus:ring-primary/20 transition-all text-on-surface placeholder:text-outline/50 font-body" id="password" placeholder="••••••••" type="password"/>
+<div class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-focus-within:w-full transition-all duration-300"></div>
+</div>
+</div>
+<button class="w-full primary-gradient text-on-primary py-4 rounded-lg font-headline font-bold text-lg shadow-lg shadow-primary/10 hover:opacity-90 active:scale-[0.98] transition-all" type="submit">
+                        Authenticate Access
+                    </button>
+</form>
+<div class="relative my-10 flex items-center">
+<div class="flex-grow border-t border-outline-variant/30"></div>
+<span class="mx-4 text-xs font-bold text-outline uppercase tracking-[0.2em]">Federated Auth</span>
+<div class="flex-grow border-t border-outline-variant/30"></div>
+</div>
+<!-- SSO Options -->
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-surface-container-lowest border border-outline-variant/20 hover:bg-surface-container transition-colors group">
+<img alt="Google" class="w-5 h-5 grayscale group-hover:grayscale-0 transition-all" data-alt="Official Google G logo in brand colors with clean minimal styling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjWjHyVljFMKQy8fFL1GRMgd2g78UWmt8V2mY6oqV6yGC7K2zkYoLVWJQJaE49Y1GWK7_qa2lKod3io9OgiY_QV9Zfc6jZN6QcqASKUe-9LZJIPBFxoqTAzy2rT-oSFYtifq-Gf266oGIfkgLn_QgP1V6XfJ5lneMZEACAR4pUkXuTJJUlEUA-q-MsK3yCqPjDTWCZ3n3XAgqYpcB9oRtkvhbEpMWv_WhZOKiaXlgJJaIOIZsKPvEm5CSiOaPPZWhexnPCbE8jMQ"/>
+<span class="font-label text-sm font-semibold text-on-secondary-fixed-variant">Google</span>
+</button>
+<button class="flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-surface-container-lowest border border-outline-variant/20 hover:bg-surface-container transition-colors group">
+<span class="material-symbols-outlined text-outline group-hover:text-[#00A4EF]" data-icon="window">window</span>
+<span class="font-label text-sm font-semibold text-on-secondary-fixed-variant">Microsoft</span>
+</button>
+</div>
+</div>
+<!-- Technical Disclaimer -->
+<div class="mt-12 text-center max-w-xs mx-auto">
+<div class="flex items-center justify-center gap-2 text-tertiary mb-3">
+<span class="material-symbols-outlined text-lg" data-icon="encrypted">encrypted</span>
+<span class="font-label text-[10px] font-bold uppercase tracking-widest">Enterprise Protocol 256-Bit</span>
+</div>
+<p class="text-[11px] leading-relaxed text-on-surface-variant font-body">
+                    Access to <span class="font-bold">The Ledger</span> environment is strictly monitored. All data extractions and JSON streams are protected via end-to-end AES-256 encryption. By continuing, you agree to our jurisdictional data processing standards.
+                </p>
+</div>
+</div>
+<!-- Footer Visual Hint -->
+<div class="absolute bottom-8 right-8 flex gap-6 text-on-surface-variant/40">
+<span class="font-headline font-bold text-xs tracking-tighter">CIPHER SLATE v4.2.0</span>
+<span class="font-headline font-bold text-xs tracking-tighter uppercase">Operational Status: Nominal</span>
+</div>
+</main>
+<!-- Decorative Image Layer (Low Opacity Backdrop) -->
+<div class="fixed inset-0 pointer-events-none opacity-[0.03] z-0">
+<img class="w-full h-full object-cover" data-alt="High tech server room with glowing blue led lights and futuristic data center architecture in a dark environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9pX0JeN_SEBJe5Mx-X68GEXpEmcytm354jLHJKM7PIhrI2kGDHVbsBKOufjw0IUsjyddCs9ObQJ0omvizBjFC6mdxpCAKwcmBMSpDcsvCkPinHwre57zA6UMd-ifZzwtWivobaMHaj4-Cz9uS4fvfz9D2beRXofrtFEmaW1EzpP1KUtwIrw8DXgcW1TLew4qc_UI1gwsf0R-Pz_gFSiTOGzXyVhf528w6VjZ23GCZYCEu4jmQygU183h741jWCRICNDbQq2eN2Q"/>
+</div>
+</body></html>

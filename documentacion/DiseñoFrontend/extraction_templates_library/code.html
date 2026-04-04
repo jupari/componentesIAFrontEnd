@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Extraction Templates | Precision Editorial</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-container-low": "#f3f4f5",
+                "on-tertiary-container": "#68dbce",
+                "surface-tint": "#18667e",
+                "secondary": "#48626e",
+                "primary-fixed": "#b8eaff",
+                "on-primary-container": "#8fd2ed",
+                "on-error": "#ffffff",
+                "on-secondary-container": "#4e6874",
+                "surface-container": "#edeeef",
+                "tertiary-fixed-dim": "#66d9cc",
+                "primary": "#004355",
+                "on-secondary": "#ffffff",
+                "on-tertiary": "#ffffff",
+                "on-primary": "#ffffff",
+                "inverse-primary": "#8dd0ea",
+                "surface": "#f8f9fa",
+                "on-surface-variant": "#40484c",
+                "surface-bright": "#f8f9fa",
+                "primary-fixed-dim": "#8dd0ea",
+                "tertiary-fixed": "#84f5e8",
+                "secondary-container": "#cbe7f5",
+                "on-background": "#191c1d",
+                "surface-variant": "#e1e3e4",
+                "on-secondary-fixed": "#021f29",
+                "inverse-surface": "#2e3132",
+                "secondary-fixed": "#cbe7f5",
+                "error-container": "#ffdad6",
+                "tertiary-container": "#005f57",
+                "background": "#f8f9fa",
+                "on-error-container": "#93000a",
+                "primary-container": "#005c73",
+                "on-tertiary-fixed-variant": "#005049",
+                "on-surface": "#191c1d",
+                "on-primary-fixed": "#001f28",
+                "outline-variant": "#bfc8cc",
+                "on-secondary-fixed-variant": "#304a55",
+                "inverse-on-surface": "#f0f1f2",
+                "tertiary": "#00453f",
+                "secondary-fixed-dim": "#afcbd8",
+                "error": "#ba1a1a",
+                "surface-dim": "#d9dadb",
+                "surface-container-high": "#e7e8e9",
+                "outline": "#70787d",
+                "on-tertiary-fixed": "#00201d",
+                "surface-container-lowest": "#ffffff",
+                "surface-container-highest": "#e1e3e4",
+                "on-primary-fixed-variant": "#004d61"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "fontFamily": {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"],
+                "mono": ["JetBrains Mono"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-line-card {
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        .glass-header {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-background min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl flex justify-between items-center px-6 py-3 w-full shadow-sm dark:shadow-none">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-cyan-950 dark:text-cyan-50 font-headline">Precision Editorial</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-manrope tracking-tight font-semibold text-slate-500 dark:text-slate-400 hover:text-cyan-900 dark:hover:text-cyan-100 transition-colors" href="#">Dashboard</a>
+<a class="font-manrope tracking-tight font-semibold text-cyan-700 dark:text-cyan-300 border-b-2 border-cyan-700 dark:border-cyan-300 pb-1" href="#">Workflows</a>
+<a class="font-manrope tracking-tight font-semibold text-slate-500 dark:text-slate-400 hover:text-cyan-900 dark:hover:text-cyan-100 transition-colors" href="#">Analytics</a>
+<a class="font-manrope tracking-tight font-semibold text-slate-500 dark:text-slate-400 hover:text-cyan-900 dark:hover:text-cyan-100 transition-colors" href="#">Team</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary hover:bg-primary-container text-white px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-200 ease-in-out">New Template</button>
+<span class="material-symbols-outlined text-slate-500 hover:bg-slate-100/50 p-2 rounded-lg cursor-pointer" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-slate-500 hover:bg-slate-100/50 p-2 rounded-lg cursor-pointer" data-icon="settings">settings</span>
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover border border-outline-variant/20" data-alt="professional portrait of a project manager in a minimalist studio setting with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8v8y7_IKp3c-mZzdWg3jVNCQnTprjy6VEWS4qoskQoGBRQtkPS9a4KWqnyVMj2zEN_vfjzYl_A8u57o2BFbjqiSi5bv99EYCja7RXoXRERIP3wz-JgVi03XFHg2IYvD-a3H2SY0gEuJDpMJee-BxPNrpe3P5udaFuONtPB9RonK52QcuYPluJvAj43bo8QT_wyIfBGIZGRA33n4GEfS79zzWqT-OBGWNF69RN11VOGyvqXIYCEPzwzbfBA90WyBAKG-i9WHayGQ"/>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 pt-16 bg-slate-50 dark:bg-slate-900 bg-surface-container-low dark:bg-slate-900 border-r border-slate-200/15 dark:border-slate-800/15 flex flex-col h-full overflow-y-auto hidden md:flex">
+<div class="px-6 py-6">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<h3 class="text-lg font-manrope font-bold text-slate-900 dark:text-slate-100 leading-tight">Extraction Hub</h3>
+<p class="text-xs text-slate-500 font-medium">6 active categories</p>
+</div>
+</div>
+<nav class="space-y-1">
+<div class="group cursor-pointer active:scale-95 transition-transform text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors rounded-lg">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-inter text-sm font-medium">Invoices</span>
+</div>
+<div class="group cursor-pointer active:scale-95 transition-transform text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors rounded-lg">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-inter text-sm font-medium">Purchase Orders</span>
+</div>
+<div class="group cursor-pointer active:scale-95 transition-transform bg-cyan-50 dark:bg-cyan-950/30 text-cyan-700 dark:text-cyan-300 font-bold border-r-4 border-cyan-700 dark:border-cyan-500 px-4 py-3 flex items-center gap-3 rounded-l-lg">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+<span class="font-inter text-sm">Legal Contracts</span>
+</div>
+<div class="group cursor-pointer active:scale-95 transition-transform text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors rounded-lg">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span class="font-inter text-sm font-medium">Medical Records</span>
+</div>
+<div class="group cursor-pointer active:scale-95 transition-transform text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors rounded-lg">
+<span class="material-symbols-outlined" data-icon="request_quote">request_quote</span>
+<span class="font-inter text-sm font-medium">Tax Forms</span>
+</div>
+<div class="group cursor-pointer active:scale-95 transition-transform text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors rounded-lg">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-inter text-sm font-medium">Custom</span>
+</div>
+</nav>
+</div>
+<div class="mt-auto px-6 py-6 space-y-4">
+<button class="w-full py-3 px-4 bg-gradient-to-br from-primary to-primary-container text-white rounded-xl text-sm font-bold shadow-lg shadow-primary/10 transition-transform active:scale-95">
+                Optimize AI Model
+            </button>
+<div class="pt-4 border-t border-slate-200/50 dark:border-slate-800/50">
+<a class="text-slate-600 dark:text-slate-400 px-4 py-2 flex items-center gap-3 hover:bg-slate-200/50 rounded-lg text-sm transition-colors" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="help_outline">help_outline</span>
+                    Documentation
+                </a>
+<a class="text-slate-600 dark:text-slate-400 px-4 py-2 flex items-center gap-3 hover:bg-slate-200/50 rounded-lg text-sm transition-colors" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="contact_support">contact_support</span>
+                    Support
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-20 px-8 pb-12">
+<!-- Header Section -->
+<header class="mb-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+<div>
+<nav class="flex items-center gap-2 text-xs font-semibold text-outline mb-3 tracking-widest uppercase">
+<span>Workflows</span>
+<span class="material-symbols-outlined text-[10px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary">Extraction Templates</span>
+</nav>
+<h1 class="text-4xl font-headline font-extrabold tracking-tighter text-on-background mb-2">Extraction Templates</h1>
+<p class="text-on-surface-variant max-w-2xl font-body">Manage and configure AI-driven extraction logic for different document types. Deploy custom models to streamline your editorial workflow.</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-highest hover:bg-surface-variant text-on-surface px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="cloud_upload">cloud_upload</span>
+                    Import Schema
+                </button>
+<button class="bg-gradient-to-br from-primary to-primary-container text-white px-6 py-2.5 rounded-xl font-bold shadow-xl shadow-primary/20 flex items-center gap-2 transition-all hover:scale-[1.02] active:scale-95">
+<span class="material-symbols-outlined text-lg" data-icon="add">add</span>
+                    Create New Template
+                </button>
+</div>
+</header>
+<!-- Global Stats Grid -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-primary p-2 bg-primary-fixed rounded-lg" data-icon="grid_view">grid_view</span>
+<span class="text-xs font-bold text-tertiary px-2 py-1 bg-tertiary-fixed-dim rounded-full">+4 this month</span>
+</div>
+<h3 class="text-sm font-bold text-outline mb-1 uppercase tracking-wider">Total Templates</h3>
+<p class="text-3xl font-headline font-extrabold text-on-surface">24 Active</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-tertiary p-2 bg-tertiary-fixed rounded-lg" data-icon="monitoring">monitoring</span>
+<span class="text-xs font-bold text-tertiary px-2 py-1 bg-tertiary-fixed-dim rounded-full">Optimal</span>
+</div>
+<h3 class="text-sm font-bold text-outline mb-1 uppercase tracking-wider">Avg. System Accuracy</h3>
+<p class="text-3xl font-headline font-extrabold text-on-surface">98.4%</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-secondary p-2 bg-secondary-fixed rounded-lg" data-icon="query_stats">query_stats</span>
+<span class="text-xs font-bold text-on-surface-variant px-2 py-1 bg-surface-container-high rounded-full">Last 24h</span>
+</div>
+<h3 class="text-sm font-bold text-outline mb-1 uppercase tracking-wider">Docs Processed</h3>
+<p class="text-3xl font-headline font-extrabold text-on-surface">12.8k</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-error p-2 bg-error-container rounded-lg" data-icon="error_outline">error_outline</span>
+<span class="text-xs font-bold text-error px-2 py-1 bg-error-container rounded-full">-12% vs last wk</span>
+</div>
+<h3 class="text-sm font-bold text-outline mb-1 uppercase tracking-wider">Schema Conflicts</h3>
+<p class="text-3xl font-headline font-extrabold text-on-surface">03 <span class="text-lg text-outline font-normal">Issues</span></p>
+</div>
+</section>
+<!-- Filters & Search -->
+<section class="flex flex-col lg:flex-row gap-4 mb-8">
+<div class="relative flex-grow">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-surface-container-lowest border-none ring-1 ring-outline-variant/20 focus:ring-2 focus:ring-primary rounded-xl py-3 pl-12 pr-4 text-sm font-medium transition-all" placeholder="Search templates by name, model, or status..." type="text"/>
+</div>
+<div class="flex flex-wrap gap-2">
+<select class="bg-surface-container-lowest border-none ring-1 ring-outline-variant/20 focus:ring-2 focus:ring-primary rounded-xl py-3 pl-4 pr-10 text-sm font-medium transition-all appearance-none cursor-pointer">
+<option>All Statuses</option>
+<option>Live</option>
+<option>Draft</option>
+<option>Archive</option>
+</select>
+<select class="bg-surface-container-lowest border-none ring-1 ring-outline-variant/20 focus:ring-2 focus:ring-primary rounded-xl py-3 pl-4 pr-10 text-sm font-medium transition-all appearance-none cursor-pointer">
+<option>Document Type</option>
+<option>Invoices</option>
+<option>Purchase Orders</option>
+<option>Legal</option>
+</select>
+<button class="bg-surface-container-low hover:bg-surface-container px-5 py-3 rounded-xl font-bold flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="filter_list">filter_list</span>
+                    More Filters
+                </button>
+</div>
+</section>
+<!-- Templates Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+<!-- Template Card 1 -->
+<div class="no-line-card rounded-2xl overflow-hidden group hover:scale-[1.01] transition-all duration-300">
+<div class="p-6">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-secondary-container rounded-2xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl" data-icon="receipt_long">receipt_long</span>
+</div>
+<div>
+<h4 class="text-lg font-headline font-bold text-on-surface group-hover:text-primary transition-colors">Commercial Invoice v3</h4>
+<p class="text-xs font-mono text-outline uppercase tracking-wider">ID: TEM-4902-INV</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-extrabold rounded-full uppercase tracking-widest">Live</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-surface p-3 rounded-xl">
+<p class="text-[10px] font-bold text-outline uppercase mb-1">AI Model</p>
+<p class="text-sm font-bold text-on-surface">Gemini 1.5 Pro</p>
+</div>
+<div class="bg-surface p-3 rounded-xl">
+<p class="text-[10px] font-bold text-outline uppercase mb-1">Fields</p>
+<p class="text-sm font-bold text-on-surface">12 Configured</p>
+</div>
+<div class="bg-surface p-3 rounded-xl">
+<p class="text-[10px] font-bold text-outline uppercase mb-1">Success Rate</p>
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-tertiary">99.2%</span>
+<div class="h-1 flex-grow bg-outline-variant/30 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[99.2%]"></div>
+</div>
+</div>
+</div>
+<div class="bg-surface p-3 rounded-xl">
+<p class="text-[10px] font-bold text-outline uppercase mb-1">Last Sync</p>
+<p class="text-sm font-bold text-on-surface">2h ago</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-grow bg-primary text-white py-2.5 rounded-xl text-sm font-bold hover:bg-primary-container transition-colors">Edit Configuration</button>
+<button class="p-2.5 bg-surface-container hover:bg-surface-variant rounded-xl transition-colors" title="Duplicate">
+<span class="material-symbols-outlined text-lg" data-icon="content_copy">content_copy</span>
+</button>
+<button class="p-2.5 bg-surface-container hover:bg-surface-variant rounded-xl transition-colors" title="Test Sample">
+<span class="material-symbols-outlined text-lg" data-icon="lab_profile">lab_profile</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Template Card 2 -->
+<div class="no-line-card rounded-2xl overflow-hidden group hover:scale-[1.01] transition-all duration-300">
+<div class="p-6">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-primary-fixed rounded-2xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl" data-icon="shopping_cart">shopping_cart</span>
+</div>
+<div>
+<h4 class="text-lg font-headline font-bold text-on-surface group-hover:text-primary transition-colors">Purchase Order Global</h4>
+<p class="text-xs font-mono text-outline uppercase tracking-wider">ID: TEM-8812-POG</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] font-extrabold rounded-full uppercase tracking-widest">Draft</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-surface p-3 rounded-xl">
+<p class="text-[10px] font-bold text-outline uppercase mb-1">AI Model</p>
+<p class="text-sm font-bold text-on-surface">Document AI</p>
+</div>
+<div class="bg-surface p-3 rounded-xl">
+<p class="text-[10px] font-bold text-outline uppercase mb-1">Fields</p>
+<p class="text-sm font-bold text-on-surface">42 Configured</p>
+</div>
+<div class="bg-surface p-3 rounded-xl">
+<p class="text-[10px] font-bold text-outline uppercase mb-1">Accuracy</p>
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-secondary">87.5%</span>
+<div class="h-1 flex-grow bg-outline-variant/30 rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[87.5%]"></div>
+</div>
+</div>
+</div>
+<div class="bg-surface p-3 rounded-xl">
+<p class="text-[10px] font-bold text-outline uppercase mb-1">Last Edit</p>
+<p class="text-sm font-bold text-on-surface">14 Oct 2023</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-grow bg-primary text-white py-2.5 rounded-xl text-sm font-bold hover:bg-primary-container transition-colors">Edit Configuration</button>
+<button class="p-2.5 bg-surface-container hover:bg-surface-variant rounded-xl transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="content_copy">content_copy</span>
+</button>
+<button class="p-2.5 bg-surface-container hover:bg-surface-variant rounded-xl transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="lab_profile">lab_profile</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Template Card 3 -->
+<div class="no-line-card rounded-2xl overflow-hidden group hover:scale-[1.01] transition-all duration-300">
+<div class="p-6">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-tertiary-fixed rounded-2xl flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-2xl" data-icon="gavel">gavel</span>
+</div>
+<div>
+<h4 class="text-lg font-headline font-bold text-on-surface group-hover:text-primary transition-colors">NDA Master Agreement</h4>
+<p class="text-xs font-mono text-outline uppercase tracking-wider">ID: TEM-2104-NDA</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-extrabold rounded-full uppercase tracking-widest">Live</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-surface p-3 rounded-xl">
+<p class="text-[10px] font-bold text-outline uppercase mb-1">AI Model</p>
+<p class="text-sm font-bold text-on-surface">Gemini 1.5 Pro</p>
+</div>
+<div class="bg-surface p-3 rounded-xl">
+<p class="text-[10px] font-bold text-outline uppercase mb-1">Fields</p>
+<p class="text-sm font-bold text-on-surface">18 Configured</p>
+</div>
+<div class="bg-surface p-3 rounded-xl">
+<p class="text-[10px] font-bold text-outline uppercase mb-1">Accuracy</p>
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-tertiary">96.8%</span>
+<div class="h-1 flex-grow bg-outline-variant/30 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[96.8%]"></div>
+</div>
+</div>
+</div>
+<div class="bg-surface p-3 rounded-xl">
+<p class="text-[10px] font-bold text-outline uppercase mb-1">Last Sync</p>
+<p class="text-sm font-bold text-on-surface">Yesterday</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-grow bg-primary text-white py-2.5 rounded-xl text-sm font-bold hover:bg-primary-container transition-colors">Edit Configuration</button>
+<button class="p-2.5 bg-surface-container hover:bg-surface-variant rounded-xl transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="content_copy">content_copy</span>
+</button>
+<button class="p-2.5 bg-surface-container hover:bg-surface-variant rounded-xl transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="lab_profile">lab_profile</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Empty State / Create New Card -->
+<div class="border-2 border-dashed border-outline-variant/30 rounded-2xl flex flex-col items-center justify-center p-8 bg-surface-container-low group cursor-pointer hover:bg-surface hover:border-primary transition-all">
+<div class="w-16 h-16 rounded-full bg-white shadow-sm flex items-center justify-center text-outline group-hover:text-primary mb-4 transition-colors">
+<span class="material-symbols-outlined text-3xl" data-icon="add_circle">add_circle</span>
+</div>
+<h4 class="text-lg font-headline font-bold text-on-surface">Create New Template</h4>
+<p class="text-sm text-outline text-center mt-2 max-w-[200px]">Define a new schema for custom document extractions.</p>
+</div>
+</section>
+<!-- Technical Detail Section (Asymmetric) -->
+<section class="mt-20 grid grid-cols-1 lg:grid-cols-12 gap-8">
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-3xl p-8 border border-outline-variant/10">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h2 class="text-2xl font-headline font-extrabold text-on-surface">Advanced Extraction Logic</h2>
+<p class="text-sm text-outline">Manage global JSON logic applied across all templates.</p>
+</div>
+<button class="text-primary font-bold text-sm flex items-center gap-1 hover:underline">
+                        View API Documentation
+                        <span class="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span>
+</button>
+</div>
+<div class="bg-inverse-surface rounded-xl p-4 overflow-hidden">
+<div class="flex items-center justify-between mb-3 text-xs font-mono text-outline-variant">
+<span>GLOBAL_EXTRACTION_SCHEMA.json</span>
+<div class="flex gap-2">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+</div>
+</div>
+<pre class="text-xs font-mono text-on-tertiary-container overflow-x-auto leading-relaxed">{
+  <span class="text-primary-fixed">"global_logic"</span>: {
+    <span class="text-primary-fixed">"currency_normalization"</span>: <span class="text-primary-fixed">"ISO_4217"</span>,
+    <span class="text-primary-fixed">"confidence_threshold"</span>: 0.85,
+    <span class="text-primary-fixed">"validation_rules"</span>: [
+      { <span class="text-primary-fixed">"type"</span>: <span class="text-primary-fixed">"checksum"</span>, <span class="text-primary-fixed">"field"</span>: <span class="text-primary-fixed">"total_amount"</span> },
+      { <span class="text-primary-fixed">"type"</span>: <span class="text-primary-fixed">"regex"</span>, <span class="text-primary-fixed">"field"</span>: <span class="text-primary-fixed">"vat_id"</span>, <span class="text-primary-fixed">"pattern"</span>: <span class="text-primary-fixed">"^[A-Z]{2}[0-9A-Z]{2,12}$"</span> }
+    ]
+  },
+  <span class="text-primary-fixed">"fallback_model"</span>: <span class="text-primary-fixed">"Gemini-Flash-1.5"</span>
+}</pre>
+</div>
+<div class="mt-6 flex justify-end">
+<button class="bg-surface-container-highest hover:bg-surface-variant text-on-surface px-4 py-2 rounded-lg font-bold text-xs transition-all uppercase tracking-wider">Update Global Logic</button>
+</div>
+</div>
+<div class="lg:col-span-4 space-y-6">
+<div class="bg-gradient-to-br from-tertiary to-tertiary-container rounded-3xl p-6 text-white shadow-xl shadow-tertiary/10">
+<h3 class="text-lg font-headline font-bold mb-2">Model Efficiency</h3>
+<p class="text-xs text-on-tertiary-container mb-6">Current infrastructure utilization is at peak performance.</p>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-[10px] font-bold uppercase mb-1">
+<span>Compute Units</span>
+<span>68%</span>
+</div>
+<div class="h-2 bg-white/20 rounded-full overflow-hidden">
+<div class="h-full bg-white w-[68%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[10px] font-bold uppercase mb-1">
+<span>Latency</span>
+<span>1.2s avg</span>
+</div>
+<div class="h-2 bg-white/20 rounded-full overflow-hidden">
+<div class="h-full bg-white w-[42%]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-3xl p-6 border border-outline-variant/10">
+<h3 class="text-sm font-bold text-on-surface uppercase tracking-widest mb-4">Quick Insights</h3>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="lightbulb">lightbulb</span>
+<p class="text-xs text-on-surface-variant leading-relaxed">Consider upgrading <span class="font-bold text-on-surface">Invoice v2</span> to Gemini 1.5 for better OCR accuracy on handwritten notes.</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary" data-icon="verified">verified</span>
+<p class="text-xs text-on-surface-variant leading-relaxed">Tax Forms validation rules passed for <span class="font-bold text-on-surface">9,402</span> documents today.</p>
+</li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+<!-- Contextual FAB (Only on relevant task screen) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined text-2xl" data-icon="smart_toy">smart_toy</span>
+</button>
+</body></html>

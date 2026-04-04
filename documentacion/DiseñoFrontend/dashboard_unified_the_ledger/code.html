@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Ledger | Unified Dashboard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#001f28",
+                        "tertiary-fixed-dim": "#66d9cc",
+                        "outline-variant": "#bfc8cc",
+                        "surface-container-highest": "#e1e3e4",
+                        "primary": "#004355",
+                        "tertiary-container": "#005f57",
+                        "surface-container-high": "#e7e8e9",
+                        "on-surface": "#191c1d",
+                        "on-surface-variant": "#40484c",
+                        "surface-variant": "#e1e3e4",
+                        "surface": "#f8f9fa",
+                        "secondary": "#48626e",
+                        "on-background": "#191c1d",
+                        "surface-dim": "#d9dadb",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#afcbd8",
+                        "outline": "#70787d",
+                        "primary-fixed": "#b8eaff",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "background": "#f8f9fa",
+                        "on-tertiary-fixed": "#00201d",
+                        "on-primary-container": "#8fd2ed",
+                        "inverse-primary": "#8dd0ea",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary-fixed-variant": "#005049",
+                        "on-primary-fixed-variant": "#004d61",
+                        "on-secondary-fixed-variant": "#304a55",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#021f29",
+                        "on-secondary-container": "#4e6874",
+                        "primary-container": "#005c73",
+                        "surface-container": "#edeeef",
+                        "secondary-fixed": "#cbe7f5",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#00453f",
+                        "secondary-container": "#cbe7f5",
+                        "on-tertiary-container": "#68dbce",
+                        "surface-tint": "#18667e",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#84f5e8",
+                        "inverse-surface": "#2e3132",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f3f4f5",
+                        "primary-fixed-dim": "#8dd0ea",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(24px);
+        }
+        .shimmer-bg {
+            background: linear-gradient(90deg, #66d9cc 0%, #005f57 50%, #66d9cc 100%);
+            background-size: 200% 100%;
+        }
+        .cta-gradient {
+            background: linear-gradient(135deg, #004355 0%, #005c73 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar (Authority Source: JSON) -->
+<aside class="hidden md:flex flex-col h-screen w-64 bg-slate-50 border-r-0 fixed left-0 top-0 z-50 p-4 space-y-2">
+<div class="mb-8 px-2">
+<h1 class="text-xl font-black text-cyan-900 tracking-tight">Precision Engine</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">V2.4 Active</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center space-x-3 px-4 py-2.5 text-cyan-900 bg-white font-semibold rounded-lg shadow-sm hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-2.5 text-slate-600 hover:bg-slate-100 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="text-sm font-medium">Batches</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-2.5 text-slate-600 hover:bg-slate-100 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-sm font-medium">Extraction</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-2.5 text-slate-600 hover:bg-slate-100 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Reviewers</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-2.5 text-slate-600 hover:bg-slate-100 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="text-sm font-medium">Audits</span>
+</a>
+</nav>
+<div class="pt-4 border-t border-outline-variant/15 space-y-1">
+<button class="w-full cta-gradient text-white py-2.5 rounded-lg font-bold text-sm shadow-lg shadow-primary/20 mb-4 hover:opacity-90 transition-opacity">
+                New Batch
+            </button>
+<a class="flex items-center space-x-3 px-4 py-2 text-slate-600 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="text-sm">Support</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-2 text-slate-600 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 min-h-screen">
+<!-- TopAppBar (Authority Source: JSON) -->
+<header class="sticky top-0 w-full z-40 bg-white/80 backdrop-blur-xl shadow-sm flex items-center justify-between px-6 h-16">
+<div class="flex items-center space-x-8">
+<span class="text-lg font-bold tracking-tight text-cyan-900">The Ledger</span>
+<div class="hidden lg:flex items-center space-x-6 text-sm font-semibold">
+<a class="text-cyan-700 font-bold border-b-2 border-cyan-700 py-5" href="#">Overview</a>
+<a class="text-slate-500 hover:text-cyan-600 transition-colors" href="#">Reports</a>
+<a class="text-slate-500 hover:text-cyan-600 transition-colors" href="#">Archive</a>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="bg-surface-container-low border-none rounded-full py-1.5 pl-10 pr-4 text-xs w-64 focus:ring-2 focus:ring-primary/20" placeholder="Search extractions..." type="text"/>
+</div>
+<div class="flex space-x-2">
+<button class="p-2 text-slate-500 hover:text-cyan-900 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-cyan-900 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-surface-container-highest overflow-hidden ml-2">
+<img alt="User profile" data-alt="Professional headshot of a data analyst in a clean studio setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7B94bKsqEszBGDVxndZLPceoLnnDEBcthZjqSomNspBqUduluAHuvfp_Mdkk6m-v2tsogjU3dNE6y2adNimoYUfw_3r7QCxcI0sIRPAz7Gd7-49QvImIn3rckw_oTkXqZAd_83zCtAe8xfOtckOWfBCdnf9zsD68BTCUpR3O92vSpL-Le8kP1T_isxs_k03PxwVpGI5VQ4Xm_Y5tDuyQqZ4aFP3-zK5vrXe-eVftfxYAs0zApXY57Yt3JaEMR6Ev5VVkX8qswhQ"/>
+</div>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-8 max-w-7xl mx-auto">
+<!-- Hero Section: System Health -->
+<section class="bg-surface-container-low rounded-xl p-8 flex flex-col md:flex-row justify-between items-end md:items-center relative overflow-hidden">
+<div class="z-10">
+<h2 class="text-3xl font-extrabold text-primary mb-2">System Health: Nominal</h2>
+<p class="text-secondary max-w-md">The engine is currently processing 14 high-priority batches across 3 clusters with 0.02ms latency.</p>
+</div>
+<div class="mt-6 md:mt-0 z-10">
+<div class="flex items-center space-x-4">
+<div class="flex -space-x-2">
+<img alt="Reviewer" class="h-10 w-10 rounded-full border-2 border-white" data-alt="Portrait of a young woman reviewer working in a tech environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtCL7onCSwhBgWW0AI7QSWXxa38hMsyUxFVZqpDuoS0BBjLbQvz1kfzjJ8kaFUSWMUgtPRO6QwGsZyGKasEXJecwhhu2G0qyAF_aSJ4sZqXTIeWQRgvOXCuLXSfmSZutBaDhTCBr78FofTvjUzxPtveph91seh2WSE2x8dALSDU7GF44EGf7eBqBd2ViBMAIkC3J4xXbM1a5e4aR8SwZQ-iNvGTCnaCcDG1yWW5G-6jepWDkZrRw8L1shu5jxL5bgDXQtEFbnyvQ"/>
+<img alt="Reviewer" class="h-10 w-10 rounded-full border-2 border-white" data-alt="Portrait of a male data scientist with glasses in a professional studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8X8K5BHi0bKijSfPDUlHRE4HxDhDcfnuU63wYBFnu2uJvtvKeMKKeltf2s791OJvsGtC_tV81Tvlt8JK7sZMT0Je_T67Kx8agvI7O9U7rupqPP8AXT_ihZgDN21AGeDxOufKpj9Zy4C7AsjaNCdFDRglfpiPb6vES2qbR3QssxS4GREqxmcYdjJWrSq7eKqwvUlK1-rP4TfpvjLZUe_wKKFpI-uOZT6CWVtoRCZEsWQCrsgoiA7CoTuUcKLqPHrcXtIlGC21h5w"/>
+<div class="h-10 w-10 rounded-full border-2 border-white bg-primary-fixed flex items-center justify-center text-xs font-bold text-on-primary-fixed">+39</div>
+</div>
+<div class="text-right">
+<p class="text-xs font-bold text-tertiary uppercase tracking-tighter">Active Batches</p>
+<p class="text-2xl font-black text-primary">1,402 <span class="text-sm font-medium text-secondary">units</span></p>
+</div>
+</div>
+</div>
+<!-- Abstract Decorative Element -->
+<div class="absolute right-0 top-0 w-64 h-full bg-gradient-to-l from-primary/5 to-transparent pointer-events-none"></div>
+</section>
+<!-- Metrics Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Metric 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/15 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary bg-primary-fixed p-2 rounded-lg">analytics</span>
+<span class="text-[10px] font-bold text-tertiary bg-tertiary-fixed-dim/30 px-2 py-0.5 rounded-full">+12%</span>
+</div>
+<p class="text-xs font-medium text-on-surface-variant uppercase tracking-widest">Total Extractions</p>
+<p class="text-3xl font-extrabold text-primary">1.2M+</p>
+</div>
+<!-- Metric 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/15 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-tertiary bg-tertiary-fixed p-2 rounded-lg">verified</span>
+<span class="text-[10px] font-bold text-secondary bg-secondary-fixed/30 px-2 py-0.5 rounded-full">Stable</span>
+</div>
+<p class="text-xs font-medium text-on-surface-variant uppercase tracking-widest">Avg. Accuracy</p>
+<p class="text-3xl font-extrabold text-primary">98.2%</p>
+</div>
+<!-- Metric 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/15 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-secondary bg-secondary-fixed p-2 rounded-lg">group</span>
+<span class="text-[10px] font-bold text-tertiary bg-tertiary-fixed-dim/30 px-2 py-0.5 rounded-full">+4</span>
+</div>
+<p class="text-xs font-medium text-on-surface-variant uppercase tracking-widest">Active Reviewers</p>
+<p class="text-3xl font-extrabold text-primary">42</p>
+</div>
+<!-- Metric 4 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/15 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary bg-primary-fixed p-2 rounded-lg">bolt</span>
+<span class="text-[10px] font-bold text-error bg-error-container/30 px-2 py-0.5 rounded-full">-2%</span>
+</div>
+<p class="text-xs font-medium text-on-surface-variant uppercase tracking-widest">Throughput</p>
+<p class="text-3xl font-extrabold text-primary">450<span class="text-base font-normal">/min</span></p>
+</div>
+</section>
+<!-- Main Chart & Recent Batches -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Chart Area (2/3 width) -->
+<div class="lg:col-span-2 space-y-8">
+<div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/15">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="text-lg font-bold text-primary">Extraction Performance</h3>
+<p class="text-sm text-secondary">Daily success vs. failure rates</p>
+</div>
+<select class="bg-surface-container-low border-none rounded-lg text-xs font-semibold focus:ring-0">
+<option>Last 30 Days</option>
+<option>Last 7 Days</option>
+</select>
+</div>
+<!-- Visual Chart Placeholder -->
+<div class="h-64 w-full flex items-end space-x-2 relative">
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="border-t border-outline-variant/10 w-full h-0"></div>
+<div class="border-t border-outline-variant/10 w-full h-0"></div>
+<div class="border-t border-outline-variant/10 w-full h-0"></div>
+<div class="border-t border-outline-variant/10 w-full h-0"></div>
+</div>
+<!-- Mock Bars for Chart -->
+<div class="flex-1 bg-primary/10 rounded-t-sm h-[60%] relative group hover:bg-primary/20 transition-colors">
+<div class="absolute bottom-0 w-full bg-primary h-[85%] rounded-t-sm"></div>
+</div>
+<div class="flex-1 bg-primary/10 rounded-t-sm h-[75%] relative group hover:bg-primary/20 transition-colors">
+<div class="absolute bottom-0 w-full bg-primary h-[90%] rounded-t-sm"></div>
+</div>
+<div class="flex-1 bg-primary/10 rounded-t-sm h-[65%] relative group hover:bg-primary/20 transition-colors">
+<div class="absolute bottom-0 w-full bg-primary h-[80%] rounded-t-sm"></div>
+</div>
+<div class="flex-1 bg-primary/10 rounded-t-sm h-[85%] relative group hover:bg-primary/20 transition-colors">
+<div class="absolute bottom-0 w-full bg-primary h-[95%] rounded-t-sm"></div>
+</div>
+<div class="flex-1 bg-primary/10 rounded-t-sm h-[70%] relative group hover:bg-primary/20 transition-colors">
+<div class="absolute bottom-0 w-full bg-primary h-[88%] rounded-t-sm"></div>
+</div>
+<div class="flex-1 bg-primary/10 rounded-t-sm h-[90%] relative group hover:bg-primary/20 transition-colors">
+<div class="absolute bottom-0 w-full bg-primary h-[92%] rounded-t-sm"></div>
+</div>
+<div class="flex-1 bg-primary/10 rounded-t-sm h-[80%] relative group hover:bg-primary/20 transition-colors">
+<div class="absolute bottom-0 w-full bg-primary h-[98%] rounded-t-sm"></div>
+</div>
+</div>
+<div class="flex justify-between mt-4 text-[10px] font-bold text-secondary uppercase tracking-widest">
+<span>01 Oct</span>
+<span>07 Oct</span>
+<span>14 Oct</span>
+<span>21 Oct</span>
+<span>28 Oct</span>
+</div>
+</div>
+<!-- Recent Batches Table -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/15 overflow-hidden">
+<div class="p-6 border-b border-outline-variant/15 flex justify-between items-center">
+<h3 class="font-bold text-primary">Recent Batches</h3>
+<button class="text-xs font-bold text-primary hover:underline">View All</button>
+</div>
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-[10px] font-bold text-secondary uppercase tracking-widest">
+<tr>
+<th class="px-6 py-4">Batch ID</th>
+<th class="px-6 py-4">Template</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4">Progress</th>
+</tr>
+</thead>
+<tbody class="text-sm divide-y divide-outline-variant/10">
+<tr>
+<td class="px-6 py-4 font-mono text-xs">#BT-9902-X</td>
+<td class="px-6 py-4 text-primary font-medium">Standard Invoice</td>
+<td class="px-6 py-4">
+<span class="bg-tertiary-fixed-dim/20 text-on-tertiary-fixed px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-tighter">Processing</span>
+</td>
+<td class="px-6 py-4 w-48">
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3"></div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 font-mono text-xs">#BT-9844-A</td>
+<td class="px-6 py-4 text-primary font-medium">Legal Contract</td>
+<td class="px-6 py-4">
+<span class="bg-primary-fixed/20 text-primary px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-tighter">Completed</span>
+</td>
+<td class="px-6 py-4 w-48">
+<div class="h-1.5 w-full bg-primary rounded-full"></div>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 font-mono text-xs">#BT-9811-Z</td>
+<td class="px-6 py-4 text-primary font-medium">Tax Statement</td>
+<td class="px-6 py-4">
+<span class="bg-error-container text-on-error-container px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-tighter">Failed</span>
+</td>
+<td class="px-6 py-4 w-48">
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-error w-1/4"></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Quick Actions Sidebar (1/3 width) -->
+<div class="space-y-6">
+<div class="bg-surface-container-low p-6 rounded-xl">
+<h3 class="text-xs font-black text-primary uppercase tracking-widest mb-6">Quick Operations</h3>
+<div class="space-y-3">
+<button class="w-full flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg border border-outline-variant/15 hover:border-primary/40 transition-colors group">
+<div class="flex items-center space-x-4">
+<span class="material-symbols-outlined text-primary">add_circle</span>
+<span class="font-bold text-sm text-primary">New Extraction</span>
+</div>
+<span class="material-symbols-outlined text-outline text-sm group-hover:translate-x-1 transition-transform">arrow_forward_ios</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg border border-outline-variant/15 hover:border-primary/40 transition-colors group">
+<div class="flex items-center space-x-4">
+<span class="material-symbols-outlined text-tertiary">design_services</span>
+<span class="font-bold text-sm text-primary">Create Template</span>
+</div>
+<span class="material-symbols-outlined text-outline text-sm group-hover:translate-x-1 transition-transform">arrow_forward_ios</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg border border-outline-variant/15 hover:border-primary/40 transition-colors group">
+<div class="flex items-center space-x-4">
+<span class="material-symbols-outlined text-secondary">history</span>
+<span class="font-bold text-sm text-primary">Audit Logs</span>
+</div>
+<span class="material-symbols-outlined text-outline text-sm group-hover:translate-x-1 transition-transform">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+<!-- System Info Card -->
+<div class="bg-inverse-surface text-inverse-on-surface p-6 rounded-xl">
+<div class="flex items-center justify-between mb-6">
+<span class="material-symbols-outlined text-tertiary-fixed-dim">memory</span>
+<span class="text-[10px] font-bold text-tertiary-fixed-dim uppercase tracking-widest">Processing Node 01</span>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-[10px] uppercase font-bold mb-1 opacity-60">
+<span>CPU Load</span>
+<span>24%</span>
+</div>
+<div class="h-1 w-full bg-white/10 rounded-full">
+<div class="h-full bg-tertiary-fixed-dim w-1/4"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[10px] uppercase font-bold mb-1 opacity-60">
+<span>RAM Usage</span>
+<span>6.2 GB</span>
+</div>
+<div class="h-1 w-full bg-white/10 rounded-full">
+<div class="h-full bg-primary-fixed w-[62%]"></div>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-white/10">
+<div class="flex items-center space-x-2">
+<div class="h-2 w-2 rounded-full bg-tertiary-fixed animate-pulse"></div>
+<span class="text-xs font-medium">Real-time sync active</span>
+</div>
+</div>
+</div>
+<!-- Promotion/Info Area -->
+<div class="relative group cursor-pointer overflow-hidden rounded-xl h-48 bg-primary">
+<img alt="Data Vision" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform duration-700" data-alt="Abstract data visualization with flowing lines and particles on a dark blue background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC224X1AfCy21oldL7yI_cSBbTPlcmS4aJGs2D60VsBJUSG0EYXRvYk8JghtGtVfoN_zjSz_3xfFJGd6GcR7P3tR-mFaHOPa_ZvzwMzER3WlGw656zf8HKgVmS-VnPPPV4hf77nPswxEDSO-p4NMfT954yrd3ObzR6EeZMb-zKzVB0fEhfGaOTf77tLXlYyaMsfdcPJtpNyxVfctcX7jTZlb1HDQxGvv0fEUohXR-x4gaG9NqL0v9rC5WsAusrq2lsz5l0iD4K8NQ"/>
+<div class="absolute inset-0 p-6 flex flex-col justify-end">
+<h4 class="text-white font-bold">New: OCR-v5 Engine</h4>
+<p class="text-white/60 text-xs">Now with 40% faster handwritten text recognition.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile BottomNavBar (Authority Source: JSON) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white border-t-0 shadow-[0_-2px_10px_rgba(0,0,0,0.05)] h-16 flex items-center justify-around z-50">
+<a class="flex flex-col items-center space-y-1 text-cyan-900" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-bold">Dashboard</span>
+</a>
+<a class="flex flex-col items-center space-y-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="text-[10px] font-medium">Batches</span>
+</a>
+<a class="flex flex-col items-center space-y-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-[10px] font-medium">Extraction</span>
+</a>
+<a class="flex flex-col items-center space-y-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-medium">Reviewers</span>
+</a>
+<a class="flex flex-col items-center space-y-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</a>
+</nav>
+</body></html>

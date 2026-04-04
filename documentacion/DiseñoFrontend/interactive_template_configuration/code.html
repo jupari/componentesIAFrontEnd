@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cipher Slate | Interactive Template Builder</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;family=Manrope:wght@200..800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#84f5e8",
+                        "on-primary-fixed-variant": "#004d61",
+                        "surface": "#f8f9fa",
+                        "inverse-primary": "#8dd0ea",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary-fixed-variant": "#304a55",
+                        "primary-fixed-dim": "#8dd0ea",
+                        "surface-container-low": "#f3f4f5",
+                        "primary-fixed": "#b8eaff",
+                        "inverse-surface": "#2e3132",
+                        "on-surface-variant": "#40484c",
+                        "on-primary-container": "#8fd2ed",
+                        "tertiary-container": "#005f57",
+                        "on-background": "#191c1d",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f8f9fa",
+                        "tertiary-fixed-dim": "#66d9cc",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary-container": "#68dbce",
+                        "surface-tint": "#18667e",
+                        "error": "#ba1a1a",
+                        "on-surface": "#191c1d",
+                        "secondary": "#48626e",
+                        "secondary-fixed-dim": "#afcbd8",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#4e6874",
+                        "primary": "#004355",
+                        "outline-variant": "#bfc8cc",
+                        "surface-variant": "#e1e3e4",
+                        "on-secondary-fixed": "#021f29",
+                        "on-primary-fixed": "#001f28",
+                        "secondary-fixed": "#cbe7f5",
+                        "inverse-on-surface": "#f0f1f2",
+                        "primary-container": "#005c73",
+                        "tertiary": "#00453f",
+                        "secondary-container": "#cbe7f5",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-container": "#edeeef",
+                        "on-tertiary-fixed-variant": "#005049",
+                        "on-tertiary-fixed": "#00201d",
+                        "surface-container-highest": "#e1e3e4",
+                        "outline": "#70787d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["JetBrains Mono"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ghost-border {
+            outline: 1px solid rgba(191, 200, 204, 0.15);
+        }
+        .glass-header {
+            backdrop-filter: blur(24px);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #bfc8cc; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-50 dark:bg-slate-950 flex flex-col py-4 space-y-2 z-50 architecture-flat no-line">
+<div class="px-6 mb-8">
+<h1 class="font-headline font-extrabold text-slate-900 dark:text-slate-50 text-xl tracking-tighter">Cipher Slate</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 mt-1">V2.4 Precision Mode</p>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<div class="mb-4">
+<button class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-primary text-on-primary rounded-xl font-medium hover:opacity-90 transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>New Template</span>
+</button>
+</div>
+<!-- SideNav Active State: Custom (since we are building a template) -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="receipt">receipt</span>
+<span class="font-label">Invoices</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-label">Purchase Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label">Contracts</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="badge">badge</span>
+<span class="font-label">ID Cards</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-slate-200/50 dark:bg-slate-800/50 text-teal-700 dark:text-teal-400 font-medium border-r-4 border-teal-600 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="extension">extension</span>
+<span class="font-label">Custom</span>
+</a>
+</nav>
+<div class="mt-auto px-3 border-t border-slate-100 dark:border-slate-800 pt-4">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 text-sm hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="help">help</span>
+<span>Documentation</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 text-sm hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="contact_support">contact_support</span>
+<span>Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen flex flex-col">
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 left-64 z-40 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none flex items-center justify-between px-6 py-3">
+<div class="flex items-center gap-4">
+<h2 class="font-headline font-semibold tracking-tight text-slate-900 dark:text-slate-50">Templates</h2>
+<div class="h-4 w-[1px] bg-outline-variant/30"></div>
+<nav class="flex gap-6">
+<a class="text-sm font-semibold text-teal-700 dark:text-teal-400 border-b-2 border-teal-700 dark:border-teal-400 pb-1" href="#">Templates</a>
+<a class="text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900" href="#">Extractions</a>
+<a class="text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900" href="#">Models</a>
+<a class="text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-1.5 bg-primary text-on-primary rounded-lg text-sm font-medium hover:opacity-90">
+                    Deploy Template
+                </button>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/20 bg-slate-200">
+<img alt="User profile" data-alt="professional portrait of a tech executive with a neutral background, high-end photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiX1JGPCEJrOKesEyR9II8_HIjcaynUESLr0yB79c5Z1fe4exftKFjSrikVrHMviYB29A7sYUTak9pzxZNN6ZT10gkj8uj2d2zQeIPIzrS-FrLWki8qsViUcJ0rDDlrTAlIVf0mfEiLkYV6qVtJh_eRuv-wvYFSaLWuIU_g8XFRkNL3-2JPI7WK6qm9CnvUqikVRgw8s7zGQS_kMeH8xAVM_Y4Il19DMZXclkAIKFl-FVrojhbL72Rj6iWrYexiJ3iizkGfBQpAw"/>
+</div>
+</div>
+</header>
+<!-- Template Builder Canvas -->
+<div class="mt-[64px] flex-1 flex overflow-hidden">
+<!-- Left Pane: Sample Document Viewer -->
+<section class="w-1/2 flex flex-col bg-surface-container-low border-r border-outline-variant/10">
+<div class="p-4 flex items-center justify-between bg-surface-container-low/50 backdrop-blur-sm sticky top-0 z-10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="visibility">visibility</span>
+<span class="font-headline font-semibold text-sm">Sample Document Viewer</span>
+</div>
+<button class="flex items-center gap-2 px-3 py-1.5 bg-surface-container-lowest text-primary border border-primary/20 rounded-lg text-xs font-medium hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined text-sm">upload_file</span>
+                        Upload Sample
+                    </button>
+</div>
+<div class="flex-1 p-8 overflow-y-auto flex items-center justify-center">
+<!-- Placeholder for PDF/Image -->
+<div class="w-full max-w-lg aspect-[1/1.414] bg-surface-container-lowest shadow-2xl rounded-sm flex flex-col overflow-hidden relative group">
+<div class="p-8 space-y-6 opacity-60 pointer-events-none select-none">
+<div class="flex justify-between items-start">
+<div class="w-32 h-12 bg-slate-200 rounded"></div>
+<div class="text-right space-y-2">
+<div class="w-24 h-4 bg-slate-200 rounded ml-auto"></div>
+<div class="w-16 h-3 bg-slate-100 rounded ml-auto"></div>
+</div>
+</div>
+<div class="h-[1px] bg-slate-100 w-full"></div>
+<div class="space-y-3">
+<div class="w-full h-4 bg-slate-100 rounded"></div>
+<div class="w-full h-4 bg-slate-100 rounded"></div>
+<div class="w-3/4 h-4 bg-slate-100 rounded"></div>
+</div>
+<div class="mt-12 space-y-4">
+<div class="flex gap-4">
+<div class="flex-1 h-8 bg-slate-200 rounded"></div>
+<div class="w-20 h-8 bg-slate-200 rounded"></div>
+<div class="w-20 h-8 bg-slate-200 rounded"></div>
+</div>
+<div class="flex gap-4">
+<div class="flex-1 h-8 bg-slate-50 rounded"></div>
+<div class="w-20 h-8 bg-slate-50 rounded"></div>
+<div class="w-20 h-8 bg-slate-50 rounded"></div>
+</div>
+</div>
+<div class="mt-auto pt-24 flex justify-end gap-4">
+<div class="w-32 h-6 bg-slate-200 rounded"></div>
+</div>
+</div>
+<!-- Drag-over overlay style mentioned in system -->
+<div class="absolute inset-0 bg-secondary-container/10 border-2 border-dashed border-primary/30 flex flex-col items-center justify-center p-6 text-center">
+<div class="w-16 h-16 bg-primary-container/20 rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-3xl text-primary" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<h3 class="font-headline text-lg font-bold text-primary mb-1">Drop files here</h3>
+<p class="text-sm text-secondary font-medium">Or click to browse your workspace</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Pane: Extraction Logic -->
+<section class="w-1/2 flex flex-col bg-surface">
+<!-- Template Header -->
+<div class="p-6 bg-surface border-b border-outline-variant/10">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex-1">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1 block">Template Name</label>
+<input class="w-full bg-transparent border-none p-0 text-xl font-headline font-extrabold focus:ring-0 text-primary" type="text" value="Commercial Invoice v3"/>
+</div>
+<div class="text-right">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1 block">AI Model</label>
+<div class="flex items-center gap-2 px-3 py-1 bg-tertiary-fixed-dim/20 text-on-tertiary-fixed-variant rounded-full text-xs font-semibold">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                                    Gemini 1.5 Pro
+                                </div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 bg-primary-container text-on-primary-container rounded-lg text-sm font-semibold hover:opacity-90 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">play_circle</span>
+                                Run Test Extraction
+                            </button>
+<button class="px-4 py-2 bg-tertiary text-on-tertiary rounded-lg text-sm font-semibold hover:opacity-90 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">save</span>
+                                Save Template
+                            </button>
+</div>
+</div>
+</div>
+<!-- Field Configuration Section -->
+<div class="flex-1 overflow-y-auto p-6 space-y-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline font-bold text-slate-900">Field Configuration</h3>
+<span class="text-[10px] font-mono bg-slate-200/50 px-2 py-0.5 rounded text-slate-600">3 Fields Active</span>
+</div>
+<div class="space-y-4">
+<!-- Field Row 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl ghost-border space-y-4 transition-all hover:shadow-md">
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1 block">Field Label</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary/20" type="text" value="Invoice Total"/>
+</div>
+<div>
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1 block">Target Key</label>
+<input class="w-full font-mono bg-slate-900 text-teal-400 border-none rounded-lg text-[13px] px-3 py-2" type="text" value="total_amount"/>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<div class="col-span-1">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1 block">Data Type</label>
+<select class="w-full bg-surface-container-low border-none rounded-lg text-xs px-3 py-2 focus:ring-2 focus:ring-primary/20 appearance-none">
+<option>String</option>
+<option selected="">Number</option>
+<option>Date</option>
+<option>List</option>
+</select>
+</div>
+<div class="col-span-3">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1 block">AI Keywords / Instructions</label>
+<textarea class="w-full bg-surface-container-low border-none rounded-lg text-xs px-3 py-2 focus:ring-2 focus:ring-primary/20 resize-none" placeholder="Instruction for AI..." rows="2">Look for total sum, net amount, or final balance. Exclude tax breakdown if listed separately.</textarea>
+</div>
+</div>
+</div>
+<!-- Field Row 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl ghost-border space-y-4 transition-all hover:shadow-md">
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1 block">Field Label</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary/20" type="text" value="Issue Date"/>
+</div>
+<div>
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1 block">Target Key</label>
+<input class="w-full font-mono bg-slate-900 text-teal-400 border-none rounded-lg text-[13px] px-3 py-2" type="text" value="invoice_date"/>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<div class="col-span-1">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1 block">Data Type</label>
+<select class="w-full bg-surface-container-low border-none rounded-lg text-xs px-3 py-2 appearance-none">
+<option>String</option>
+<option>Number</option>
+<option selected="">Date</option>
+<option>List</option>
+</select>
+</div>
+<div class="col-span-3">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1 block">AI Keywords / Instructions</label>
+<textarea class="w-full bg-surface-container-low border-none rounded-lg text-xs px-3 py-2 resize-none" rows="2">Find the primary billing date. Standardize to YYYY-MM-DD format.</textarea>
+</div>
+</div>
+</div>
+<!-- Field Row 3 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl ghost-border space-y-4 transition-all hover:shadow-md">
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1 block">Field Label</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary/20" type="text" value="Line Items"/>
+</div>
+<div>
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1 block">Target Key</label>
+<input class="w-full font-mono bg-slate-900 text-teal-400 border-none rounded-lg text-[13px] px-3 py-2" type="text" value="items"/>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<div class="col-span-1">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1 block">Data Type</label>
+<select class="w-full bg-surface-container-low border-none rounded-lg text-xs px-3 py-2 appearance-none">
+<option>String</option>
+<option>Number</option>
+<option>Date</option>
+<option selected="">List</option>
+</select>
+</div>
+<div class="col-span-3">
+<label class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1 block">AI Keywords / Instructions</label>
+<textarea class="w-full bg-surface-container-low border-none rounded-lg text-xs px-3 py-2 resize-none" rows="2">Extract table rows including quantity, description, and unit price. Return as JSON array.</textarea>
+</div>
+</div>
+</div>
+<!-- Add New Field Button -->
+<button class="w-full py-4 border-2 border-dashed border-outline-variant/30 rounded-xl flex items-center justify-center gap-2 text-slate-500 hover:text-primary hover:border-primary/50 hover:bg-primary/5 transition-all">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-semibold text-sm">Add New Field</span>
+</button>
+</div>
+<!-- Visual Feedback / Processing State Simulation -->
+<div class="mt-8 p-6 bg-slate-900 rounded-xl overflow-hidden relative">
+<div class="flex items-center justify-between mb-4">
+<span class="text-[10px] font-mono text-teal-400">Live JSON Preview</span>
+<div class="h-2 w-32 bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full w-2/3 bg-gradient-to-r from-tertiary to-tertiary-container animate-pulse"></div>
+</div>
+</div>
+<pre class="font-mono text-[11px] text-on-tertiary-container/80 leading-relaxed">{
+  "invoice_total": <span class="text-primary-fixed">1250.00</span>,
+  "invoice_date": <span class="text-primary-fixed">"2023-11-15"</span>,
+  "items": [
+    { "desc": "Design System Consultation", "qty": 1, "price": 1250.00 }
+  ]
+}</pre>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Contextual FAB Suppression: FAB is only on main dash, hidden here as per rule -->
+</body></html>

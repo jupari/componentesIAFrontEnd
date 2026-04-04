@@ -1,0 +1,81 @@
+<nav class="fixed top-0 left-0 h-full w-60 flex flex-col bg-surface-container-low z-30">
+  <!-- Brand -->
+  <div class="flex items-center gap-3 px-5 py-6 border-b border-outline-variant/10">
+    <div class="p-2 bg-primary-container rounded-xl">
+      <span class="material-symbols-outlined text-on-primary-container text-2xl">account_balance_wallet</span>
+    </div>
+    <div>
+      <h1 class="font-headline font-extrabold text-sm tracking-tighter text-primary uppercase">The Ledger</h1>
+      <p class="text-xs text-on-surface-variant">Document Intelligence</p>
+    </div>
+  </div>
+
+  <!-- Nav links -->
+  <div class="flex-1 py-4 px-3 space-y-1">
+    <a routerLink="/dashboard" routerLinkActive="bg-secondary-container text-primary font-semibold"
+       class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container transition-colors text-sm font-body">
+      <span class="material-symbols-outlined text-xl">dashboard</span>
+      Dashboard
+    </a>
+    <a routerLink="/upload" routerLinkActive="bg-secondary-container text-primary font-semibold"
+       class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container transition-colors text-sm font-body">
+      <span class="material-symbols-outlined text-xl">upload_file</span>
+      Upload Batch
+    </a>
+    <a routerLink="/templates" routerLinkActive="bg-secondary-container text-primary font-semibold"
+       class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container transition-colors text-sm font-body">
+      <span class="material-symbols-outlined text-xl">description</span>
+      Templates
+    </a>
+    <a routerLink="/users" routerLinkActive="bg-secondary-container text-primary font-semibold"
+       class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container transition-colors text-sm font-body">
+      <span class="material-symbols-outlined text-xl">manage_accounts</span>
+      Users & Roles
+    </a>
+  </div>
+
+  <!-- User footer -->
+  <div class="px-4 py-4 border-t border-outline-variant/10">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary text-xs font-bold uppercase shrink-0">
+          {{ userInitial() }}
+        </div>
+        <div class="min-w-0">
+          <p class="text-sm font-medium text-on-surface truncate">{{ user()?.name }}</p>
+          <p class="text-xs text-on-surface-variant capitalize">{{ user()?.role }}</p>
+        </div>
+      </div>
+      <button (click)="logout()" title="Sign out"
+              class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors">
+        <span class="material-symbols-outlined text-xl">logout</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Main content -->
+<main class="ml-60 min-h-screen bg-surface">
+  <!-- Global loading bar -->
+  @if (isLoading()) {
+    <div class="fixed top-0 left-60 right-0 h-0.5 shimmer z-50"></div>
+  }
+
+  <div class="p-8">
+    <router-outlet />
+  </div>
+</main>
+
+<!-- Toast notifications -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col gap-2" aria-live="polite">
+  @for (toast of toasts(); track toast.id) {
+    <div [class]="toastClass(toast.type)"
+         class="flex items-start gap-3 px-4 py-3 rounded-xl shadow-lg max-w-sm animate-in slide-in-from-bottom-2 duration-200">
+      <span class="material-symbols-outlined text-lg mt-0.5">{{ toastIcon(toast.type) }}</span>
+      <p class="text-sm font-medium flex-1">{{ toast.message }}</p>
+      <button (click)="dismissToast(toast.id)" class="opacity-60 hover:opacity-100 transition-opacity">
+        <span class="material-symbols-outlined text-base">close</span>
+      </button>
+    </div>
+  }
+</div>

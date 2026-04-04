@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Precision Editorial | Document Extraction</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#191c1d",
+                        "error": "#ba1a1a",
+                        "surface-container": "#edeeef",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#004355",
+                        "on-tertiary-container": "#68dbce",
+                        "outline": "#70787d",
+                        "surface-variant": "#e1e3e4",
+                        "on-primary-fixed": "#001f28",
+                        "on-tertiary-fixed": "#00201d",
+                        "primary-fixed-dim": "#8dd0ea",
+                        "on-primary-container": "#8fd2ed",
+                        "tertiary-container": "#005f57",
+                        "background": "#f8f9fa",
+                        "primary-fixed": "#b8eaff",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#afcbd8",
+                        "surface": "#f8f9fa",
+                        "on-surface": "#191c1d",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#00453f",
+                        "outline-variant": "#bfc8cc",
+                        "surface-tint": "#18667e",
+                        "secondary": "#48626e",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-dim": "#d9dadb",
+                        "on-surface-variant": "#40484c",
+                        "on-tertiary-fixed-variant": "#005049",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#cbe7f5",
+                        "primary-container": "#005c73",
+                        "on-secondary-fixed": "#021f29",
+                        "tertiary-fixed": "#84f5e8",
+                        "secondary-container": "#cbe7f5",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-bright": "#f8f9fa",
+                        "on-secondary-fixed-variant": "#304a55",
+                        "on-primary-fixed-variant": "#004d61",
+                        "on-secondary-container": "#4e6874",
+                        "inverse-primary": "#8dd0ea",
+                        "surface-container-low": "#f3f4f5",
+                        "inverse-surface": "#2e3132",
+                        "tertiary-fixed-dim": "#66d9cc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["JetBrains Mono"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-line-architecture { border: none !important; }
+        .tonal-transition { transition: background-color 0.3s ease; }
+        .glass-header { backdrop-filter: blur(12px); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #bfc8cc; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased overflow-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 sticky bg-surface dark:bg-zinc-950/80 backdrop-blur-md flex justify-between items-center px-8 h-16 w-full no-line-architecture tonal-transition">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-teal-900 dark:text-teal-100 font-headline">Precision Editorial</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="font-manrope tracking-tight font-semibold text-zinc-600 dark:text-zinc-400 hover:text-teal-600 transition-colors" href="#">Dashboard</a>
+<a class="font-manrope tracking-tight font-semibold text-teal-700 dark:text-teal-400 border-b-2 border-teal-700 dark:border-teal-400 pb-1" href="#">Batches</a>
+<a class="font-manrope tracking-tight font-semibold text-zinc-600 dark:text-zinc-400 hover:text-teal-600 transition-colors" href="#">Templates</a>
+<a class="font-manrope tracking-tight font-semibold text-zinc-600 dark:text-zinc-400 hover:text-teal-600 transition-colors" href="#">Users</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-zinc-600 hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-zinc-600 hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden ml-2 bg-surface-container-highest">
+<img alt="User profile" data-alt="professional headshot of a person with a clean, minimalist background, neutral lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaSWwwU-pMZ_KLR4CdTomXeP6LJTBgDF3WdMtFAsxpiZN9Op6oSk5yMOpN6tvWg7s8uWYh22FwWDRexjbh_t1VRTA43kviJ3hiuZ2Yx7WiQ54D0WtuZf3f-e7BKnt7KR4eowKQyyCdu-tTWa5mWVISohTqLOL7nqkYnn9ona-Y32dHGbtw5Gv8dl1YfxlIyRqAw_YqeqcTOopS_vF5pHlicrfvbVQ3yCDUttcUfjwnxmchrK8g2yziL4K5mUpd0I0-ylpruwPJvw"/>
+</div>
+</div>
+</header>
+<div class="flex h-[calc(100vh-4rem)] overflow-hidden">
+<!-- SideNavBar (Contextual Sidebar) -->
+<aside class="h-screen w-64 fixed left-0 top-0 pt-16 bg-zinc-50 dark:bg-zinc-900 tonal-shift flex flex-col p-4 gap-2 overflow-y-auto no-line-architecture">
+<div class="mb-6 px-2">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-8 h-8 rounded bg-teal-600/10 flex items-center justify-center text-teal-600">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dataset</span>
+</div>
+<div>
+<p class="text-xs font-bold uppercase tracking-widest text-zinc-400">Batch Context</p>
+<p class="text-sm font-bold text-zinc-800">ID: #00492-AX</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-zinc-500 hover:bg-zinc-100 transition-all rounded-lg font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span> Overview
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 bg-white dark:bg-zinc-800 text-teal-700 dark:text-teal-400 rounded-lg shadow-sm font-bold font-inter text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="description" style="font-variation-settings: 'FILL' 1;">description</span> Extractions
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-zinc-500 hover:bg-zinc-100 transition-all rounded-lg font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="code">code</span> JSON Schema
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-zinc-500 hover:bg-zinc-100 transition-all rounded-lg font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span> Logs
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-zinc-500 hover:bg-zinc-100 transition-all rounded-lg font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="rule">rule</span> Validation
+                </a>
+</nav>
+<div class="mt-auto pt-6 border-t border-zinc-200 dark:border-zinc-800 space-y-1">
+<button class="w-full mb-4 py-2 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-md text-sm font-semibold shadow-sm hover:opacity-90 transition-opacity">
+                    Export Batch
+                </button>
+<a class="flex items-center gap-3 px-3 py-2 text-zinc-500 hover:bg-zinc-100 transition-all rounded-lg font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span> Help Center
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-zinc-500 hover:bg-zinc-100 transition-all rounded-lg font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span> API Docs
+                </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 flex flex-col overflow-hidden">
+<!-- Secondary Header/Breadcrumb -->
+<div class="h-14 px-8 flex items-center justify-between bg-surface-container-low border-b border-outline-variant/15">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-zinc-400">arrow_back</span>
+<h1 class="font-headline font-bold text-lg text-primary tracking-tight">commercial_invoice_v2.pdf</h1>
+<span class="px-2 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold rounded-full uppercase tracking-tighter">Healthy</span>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-primary border border-outline-variant/30 rounded-md hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-sm">refresh</span> Retry Extraction
+                    </button>
+<button class="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-primary border border-outline-variant/30 rounded-md hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-sm">download</span> Export JSON
+                    </button>
+<button class="flex items-center gap-2 px-4 py-1.5 text-xs font-bold text-white bg-gradient-to-r from-primary to-primary-container rounded-md shadow-sm">
+<span class="material-symbols-outlined text-sm">done_all</span> Validate Manually
+                    </button>
+</div>
+</div>
+<!-- Workspace Layout -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Left: Document Preview -->
+<div class="flex-1 bg-surface-container overflow-auto p-8 flex justify-center">
+<div class="w-[600px] h-[850px] bg-white shadow-2xl relative">
+<img alt="Document Preview" class="w-full h-full object-cover opacity-90" data-alt="close-up of a structured commercial document with tables and text, realistic paper texture, soft cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtEUODK6ge0k18AvqnVpUmtbTNCHHXmvlsFzWBOoPH2K4ShYeeoUY6iGWtmjOH6gvItdFHsFKY3BymT0A2I89OCoh40VMVkW1bM0s8xe40MJO8b3TIPXGypijeY4y4iOE-vobW_7iSRVElQ4HTGsS5TV8yZPWVerTK4gUp2rlxrIKojNZ_97XHHH3BqZYjg-6RYXpf_mufIDto0hFChl2KU7AKoMaYfE-Lzl4AOhCPoZ6ya5OG4oBh4ePrtr53yHdLUdMzFXQLqA"/>
+<!-- Simulated Highlight Overlay -->
+<div class="absolute top-40 left-10 w-32 h-6 bg-teal-400/20 border border-teal-500/50"></div>
+<div class="absolute top-48 left-10 w-48 h-10 bg-primary-fixed-dim/20 border border-primary/30"></div>
+</div>
+</div>
+<!-- Right: Data Panel -->
+<div class="w-[480px] bg-white border-l border-outline-variant/15 flex flex-col">
+<!-- Metadata Bar -->
+<div class="p-4 grid grid-cols-3 gap-4 border-b border-outline-variant/10 bg-surface-container-lowest">
+<div>
+<p class="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">Pages</p>
+<p class="text-sm font-semibold text-zinc-700">01 / 01</p>
+</div>
+<div>
+<p class="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">Duration</p>
+<p class="text-sm font-semibold text-zinc-700">1.24s</p>
+</div>
+<div>
+<p class="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">Confidence</p>
+<p class="text-sm font-bold text-teal-600">99.2%</p>
+</div>
+</div>
+<!-- Scrollable Form/JSON -->
+<div class="flex-1 overflow-y-auto p-6 space-y-8">
+<!-- Extraction Form -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline font-bold text-zinc-800">Extracted Fields</h2>
+<span class="text-[10px] text-zinc-400 font-mono">MAP: INVOICE_V2</span>
+</div>
+<div class="space-y-4">
+<!-- Field Item -->
+<div class="group">
+<div class="flex justify-between items-end mb-1">
+<label class="text-[11px] font-bold text-zinc-500 uppercase tracking-tighter">Invoice Number</label>
+<span class="text-[10px] font-bold text-teal-600 bg-teal-50 px-1.5 rounded">99.8%</span>
+</div>
+<input class="w-full bg-surface-container-low border-none rounded-md px-3 py-2 text-sm font-medium text-zinc-800 focus:ring-1 focus:ring-primary" type="text" value="INV-2023-99401"/>
+</div>
+<div class="group">
+<div class="flex justify-between items-end mb-1">
+<label class="text-[11px] font-bold text-zinc-500 uppercase tracking-tighter">Issue Date</label>
+<span class="text-[10px] font-bold text-teal-600 bg-teal-50 px-1.5 rounded">98.4%</span>
+</div>
+<input class="w-full bg-surface-container-low border-none rounded-md px-3 py-2 text-sm font-medium text-zinc-800 focus:ring-1 focus:ring-primary" type="text" value="Oct 24, 2023"/>
+</div>
+<div class="group">
+<div class="flex justify-between items-end mb-1">
+<label class="text-[11px] font-bold text-zinc-500 uppercase tracking-tighter">Vendor Name</label>
+<span class="text-[10px] font-bold text-error bg-error-container/30 px-1.5 rounded">64.2%</span>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-none rounded-md px-3 py-2 text-sm font-medium text-zinc-800 focus:ring-1 focus:ring-error pr-8" type="text" value="Cyberspace Logistics LLC"/>
+<span class="material-symbols-outlined absolute right-2 top-2 text-error text-sm">warning</span>
+</div>
+</div>
+<div class="group">
+<div class="flex justify-between items-end mb-1">
+<label class="text-[11px] font-bold text-zinc-500 uppercase tracking-tighter">Total Amount</label>
+<span class="text-[10px] font-bold text-teal-600 bg-teal-50 px-1.5 rounded">100%</span>
+</div>
+<div class="flex gap-2">
+<input class="flex-1 bg-surface-container-low border-none rounded-md px-3 py-2 text-sm font-medium text-zinc-800 focus:ring-1 focus:ring-primary text-right" type="text" value="12,450.00"/>
+<input class="w-16 bg-surface-container-low border-none rounded-md px-3 py-2 text-sm font-medium text-zinc-500 text-center" type="text" value="USD"/>
+</div>
+</div>
+</div>
+</section>
+<!-- JSON Output -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline font-bold text-zinc-800">Output.json</h2>
+<button class="text-[10px] font-bold text-primary hover:underline">COPY RAW</button>
+</div>
+<div class="bg-inverse-surface rounded-lg p-4 font-mono text-[11px] leading-relaxed overflow-hidden">
+<p class="text-on-tertiary-container">{</p>
+<div class="pl-4">
+<p><span class="text-on-tertiary-container">"id":</span> <span class="text-primary-fixed">"DOC_00492"</span>,</p>
+<p><span class="text-on-tertiary-container">"type":</span> <span class="text-primary-fixed">"commercial_invoice"</span>,</p>
+<p><span class="text-on-tertiary-container">"fields":</span> <span class="text-on-tertiary-container">[</span></p>
+<div class="pl-4">
+<p><span class="text-on-tertiary-container">{</span></p>
+<p class="pl-4"><span class="text-on-tertiary-container">"key":</span> <span class="text-primary-fixed">"invoice_no"</span>,</p>
+<p class="pl-4"><span class="text-on-tertiary-container">"value":</span> <span class="text-primary-fixed">"INV-2023-99401"</span>,</p>
+<p class="pl-4"><span class="text-on-tertiary-container">"conf":</span> <span class="text-primary-fixed">0.998</span></p>
+<p><span class="text-on-tertiary-container">}</span>,</p>
+<p><span class="text-on-tertiary-container">{</span></p>
+<p class="pl-4"><span class="text-on-tertiary-container">"key":</span> <span class="text-primary-fixed">"total"</span>,</p>
+<p class="pl-4"><span class="text-on-tertiary-container">"value":</span> <span class="text-primary-fixed">12450.00</span>,</p>
+<p class="pl-4"><span class="text-on-tertiary-container">"currency":</span> <span class="text-primary-fixed">"USD"</span></p>
+<p><span class="text-on-tertiary-container">}</span></p>
+</div>
+<p><span class="text-on-tertiary-container">]</span></p>
+</div>
+<p class="text-on-tertiary-container">}</p>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

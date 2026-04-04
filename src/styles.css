@@ -1,3 +1,138 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+/* ─── Design System: The Architectural Ledger ─────────────────────── */
+
+@theme {
+  /* Colors — full Material3-style palette from DESIGN.md */
+  --color-primary:                   #004355;
+  --color-primary-container:         #005c73;
+  --color-primary-fixed:             #b8eaff;
+  --color-primary-fixed-dim:         #8dd0ea;
+  --color-on-primary:                #ffffff;
+  --color-on-primary-container:      #8fd2ed;
+  --color-on-primary-fixed:          #001f28;
+  --color-on-primary-fixed-variant:  #004d61;
+  --color-inverse-primary:           #8dd0ea;
+
+  --color-secondary:                 #48626e;
+  --color-secondary-container:       #cbe7f5;
+  --color-secondary-fixed:           #cbe7f5;
+  --color-secondary-fixed-dim:       #afcbd8;
+  --color-on-secondary:              #ffffff;
+  --color-on-secondary-container:    #4e6874;
+  --color-on-secondary-fixed:        #021f29;
+  --color-on-secondary-fixed-variant:#304a55;
+
+  --color-tertiary:                  #00453f;
+  --color-tertiary-container:        #005f57;
+  --color-tertiary-fixed:            #84f5e8;
+  --color-tertiary-fixed-dim:        #66d9cc;
+  --color-on-tertiary:               #ffffff;
+  --color-on-tertiary-container:     #68dbce;
+  --color-on-tertiary-fixed:         #00201d;
+  --color-on-tertiary-fixed-variant: #005049;
+
+  --color-surface:                   #f8f9fa;
+  --color-surface-bright:            #f8f9fa;
+  --color-surface-dim:               #d9dadb;
+  --color-surface-variant:           #e1e3e4;
+  --color-surface-tint:              #18667e;
+  --color-surface-container-lowest:  #ffffff;
+  --color-surface-container-low:     #f3f4f5;
+  --color-surface-container:         #edeeef;
+  --color-surface-container-high:    #e7e8e9;
+  --color-surface-container-highest: #e1e3e4;
+  --color-on-surface:                #191c1d;
+  --color-on-surface-variant:        #40484c;
+  --color-inverse-surface:           #2e3132;
+  --color-inverse-on-surface:        #f0f1f2;
+
+  --color-outline:                   #70787d;
+  --color-outline-variant:           #bfc8cc;
+
+  --color-background:                #f8f9fa;
+  --color-on-background:             #191c1d;
+
+  --color-error:                     #ba1a1a;
+  --color-error-container:           #ffdad6;
+  --color-on-error:                  #ffffff;
+  --color-on-error-container:        #93000a;
+
+  /* Typography */
+  --font-headline: 'Manrope', sans-serif;
+  --font-body:     'Inter', sans-serif;
+  --font-label:    'Inter', sans-serif;
+  --font-mono:     'JetBrains Mono', monospace;
+
+  /* Border radius */
+  --radius-DEFAULT: 0.125rem;
+  --radius-lg:      0.25rem;
+  --radius-xl:      0.5rem;
+  --radius-full:    0.75rem;
+}
+
+/* ─── Base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-family: var(--font-body); }
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Utility classes (design system shortcuts) ─────────────────────── */
+
+/* Glassmorphism panel */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* Primary gradient CTA */
+.primary-gradient {
+  background: linear-gradient(135deg, #004355 0%, #005c73 100%);
+}
+
+/* Subtle architectural grid background */
+.architectural-grid {
+  background-image: radial-gradient(#bfc8cc 0.5px, transparent 0.5px);
+  background-size: 32px 32px;
+}
+
+/* Shimmer animation for processing states */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #005f57 0%, #66d9cc 50%, #005f57 100%);
+  background-size: 400px 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+/* Material Symbols icon baseline alignment */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+/* Ghost border (for accessibility, per DESIGN.md) */
+.ghost-border { outline: 1px solid rgba(191, 200, 204, 0.15); }
+
+/* JSON code block */
+.json-block {
+  background-color: #2e3132;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
