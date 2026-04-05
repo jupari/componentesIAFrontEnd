@@ -20,7 +20,7 @@ export class TemplatesLibraryComponent {
     if (!q) return this.allTemplates();
     return this.allTemplates().filter(t =>
       t.name.toLowerCase().includes(q) ||
-      t.description.toLowerCase().includes(q) ||
+      (t.description ?? '').toLowerCase().includes(q) ||
       t.id.toLowerCase().includes(q)
     );
   });

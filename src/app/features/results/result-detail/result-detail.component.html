@@ -8,17 +8,17 @@
       </a>
       <div class="min-w-0">
         <h1 class="font-headline font-bold text-xl text-primary tracking-tight truncate">
-          {{ r.documentName }}
+          Result {{ r.resultId | slice:0:8 | uppercase }}
         </h1>
         <p class="text-xs text-on-surface-variant mt-0.5 font-mono">
-          Job {{ r.jobId }} &middot; {{ r.batchId }}
+          Job {{ jobId() }}
         </p>
       </div>
-      @if (r.overallConfidence >= 0.9) {
+      @if ((r.confidenceScore ?? 0) >= 0.9) {
         <span class="px-2.5 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-extrabold uppercase tracking-widest rounded-full shrink-0">
           Healthy
         </span>
-      } @else if (r.overallConfidence >= 0.7) {
+      } @else if ((r.confidenceScore ?? 0) >= 0.7) {
         <span class="px-2.5 py-0.5 bg-secondary-fixed text-on-secondary-fixed text-[10px] font-extrabold uppercase tracking-widest rounded-full shrink-0">
           Review
         </span>
@@ -51,18 +51,18 @@
         <!-- Metadata bar -->
         <div class="flex items-center justify-between px-4 py-2 bg-surface-container-low/80 rounded-t-xl border-b border-outline-variant/10">
           <div class="flex items-center gap-6 text-xs">
-            <span class="text-on-surface-variant uppercase tracking-widest font-bold">Template</span>
-            <span class="font-medium text-on-surface">{{ r.templateName }}</span>
+            <span class="text-on-surface-variant uppercase tracking-widest font-bold">Result ID</span>
+            <span class="font-mono text-on-surface">{{ r.resultId | slice:0:8 | uppercase }}</span>
           </div>
           <div class="flex items-center gap-6 text-xs">
             <div>
-              <span class="text-on-surface-variant uppercase tracking-widest font-bold mr-2">Duration</span>
-              <span class="font-mono text-on-surface">{{ r.durationMs }}ms</span>
+              <span class="text-on-surface-variant uppercase tracking-widest font-bold mr-2">Status</span>
+              <span class="font-mono text-on-surface">{{ r.validationStatus ?? 'N/A' }}</span>
             </div>
             <div>
               <span class="text-on-surface-variant uppercase tracking-widest font-bold mr-2">Confidence</span>
-              <span [class]="confidenceColor(r.overallConfidence)" class="font-bold rounded px-1.5 py-0.5 text-[10px]">
-                {{ (r.overallConfidence * 100).toFixed(1) }}%
+              <span [class]="confidenceColor(r.confidenceScore)" class="font-bold rounded px-1.5 py-0.5 text-[10px]">
+                {{ ((r.confidenceScore ?? 0) * 100).toFixed(1) }}%
               </span>
             </div>
           </div>
@@ -75,11 +75,11 @@
             <div class="h-2 bg-surface-container rounded w-5/6"></div>
           </div>
           <div class="border-t border-outline-variant/20 pt-4 grid grid-cols-2 gap-3">
-            @for (f of r.fields; track f.key) {
+            @for (f of r.fields; track f.fieldKey) {
               <div [class]="isLowConfidence(f.confidence) ? 'ring-1 ring-error/40 bg-error-container/10' : 'bg-surface-container-low'"
                    class="p-2 rounded">
-                <p class="text-[9px] font-bold uppercase tracking-widest text-on-surface-variant">{{ f.label }}</p>
-                <p class="text-xs font-mono text-on-surface mt-0.5 truncate">{{ f.value }}</p>
+                <p class="text-[9px] font-bold uppercase tracking-widest text-on-surface-variant">{{ f.fieldKey }}</p>
+                <p class="text-xs font-mono text-on-surface mt-0.5 truncate">{{ fieldValue(f) }}</p>
               </div>
             }
           </div>
@@ -108,26 +108,26 @@
       <div class="flex-1 overflow-y-auto p-5 space-y-5">
         <div class="flex items-center justify-between">
           <p class="text-[10px] font-bold uppercase tracking-widest text-secondary">
-            MAP: {{ r.templateId }}
+            MAP: {{ r.resultId | slice:0:8 | uppercase }}
           </p>
           <p class="text-[10px] text-on-surface-variant font-mono">
             {{ r.fields.length }} fields
           </p>
         </div>
 
-        @for (field of r.fields; track field.key) {
+        @for (field of r.fields; track field.fieldKey) {
           <div>
             <div class="flex items-end justify-between mb-1">
               <label class="text-[11px] font-bold text-on-surface-variant uppercase tracking-tight">
-                {{ field.label }}
+                {{ field.fieldKey }}
               </label>
               <span [class]="confidenceLabel(field.confidence)"
                     class="text-[10px] font-bold px-1.5 py-0.5 rounded">
-                {{ (field.confidence * 100).toFixed(1) }}%
+                {{ ((field.confidence ?? 0) * 100).toFixed(1) }}%
               </span>
             </div>
             <div class="relative">
-              <input [value]="field.value"
+              <input [value]="fieldValue(field)"
                      readonly
                      [class]="isLowConfidence(field.confidence) ? 'focus:ring-error/30 pr-7' : ''"
                      class="w-full bg-surface-container-low rounded-lg px-3 py-2 text-sm font-medium text-on-surface focus:ring-2 focus:ring-primary/20 focus:outline-none border-none" />

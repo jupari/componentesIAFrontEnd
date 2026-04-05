@@ -85,13 +85,13 @@
         </tr>
       </thead>
       <tbody class="divide-y divide-outline-variant/10">
-        @for (batch of batches(); track batch.id) {
+        @for (batch of batches(); track batch.batchId) {
           <tr class="hover:bg-surface-container-low/50 transition-colors">
             <td class="px-6 py-4">
-              <span class="font-mono text-xs font-bold text-on-surface">{{ batch.id }}</span>
+              <span class="font-mono text-xs font-bold text-on-surface">{{ shortId(batch.batchId) }}</span>
             </td>
             <td class="px-6 py-4">
-              <span class="text-sm text-on-surface-variant">{{ batch.templateName }}</span>
+              <span class="text-xs font-mono text-on-surface-variant">{{ shortId(batch.templateId) }}</span>
             </td>
             <td class="px-6 py-4">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest"

@@ -1,6 +1,9 @@
 import { Injectable, signal, computed } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { AuthToken, LoginRequest, User } from '../models/auth.model';
+import { catchError, map, of, tap } from 'rxjs';
+import { LoginRequest, User } from '../models/auth.model';
+import { ToastService } from './toast.service';
 
 const TOKEN_KEY = 'ledger_token';
 const USER_KEY  = 'ledger_user';
@@ -17,29 +20,29 @@ export class AuthService {
   readonly isAuthenticated = computed(() => !!this._token());
   readonly currentUser = computed(() => this._user());
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private http: HttpClient, private toast: ToastService) {}
 
-  login(request: LoginRequest): boolean {
-    // Mock auth — replace with HTTP call when backend is ready
-    if (request.email && request.password.length >= 6) {
-      const mockToken: AuthToken = {
-        access_token: 'mock.jwt.token',
-        token_type: 'Bearer',
-        expires_in: 3600
-      };
-      const mockUser: User = {
-        id: '1',
-        email: request.email,
-        name: request.email.split('@')[0],
-        role: 'admin'
-      };
-      localStorage.setItem(TOKEN_KEY, mockToken.access_token);
-      localStorage.setItem(USER_KEY, JSON.stringify(mockUser));
-      this._token.set(mockToken.access_token);
-      this._user.set(mockUser);
-      return true;
-    }
-    return false;
+  /**
+   * POST /api/Auth/login
+   * Returns true on success, false on failure.
+   * The backend responds with a raw JWT string.
+   */
+  login(request: LoginRequest) {
+    return this.http.post('/api/Auth/login', request, { responseType: 'text' }).pipe(
+      tap(token => {
+        const user = this.decodeJwt(token);
+        localStorage.setItem(TOKEN_KEY, token);
+        localStorage.setItem(USER_KEY, JSON.stringify(user));
+        this._token.set(token);
+        this._user.set(user);
+      }),
+      map(() => true),
+      catchError(err => {
+        const msg = err?.error?.detail ?? err?.error ?? 'Invalid credentials';
+        this.toast.error(typeof msg === 'string' ? msg : 'Login failed');
+        return of(false);
+      })
+    );
   }
 
   logout(): void {
@@ -52,6 +55,21 @@ export class AuthService {
 
   getToken(): string | null {
     return this._token();
+  }
+
+  /** Decode JWT claims without a library using atob */
+  private decodeJwt(token: string): User {
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+      return {
+        id:    payload.sub ?? payload.nameid ?? payload.userId ?? '',
+        email: payload.email ?? payload.unique_name ?? '',
+        name:  payload.given_name ?? payload.name ?? payload.email?.split('@')[0] ?? 'User',
+        role:  (payload.role ?? payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'] ?? 'viewer') as User['role']
+      };
+    } catch {
+      return { id: '', email: '', name: 'User', role: 'viewer' };
+    }
   }
 
   private loadUser(): User | null {

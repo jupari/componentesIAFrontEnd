@@ -2,7 +2,7 @@ import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular
 import { RouterLink } from '@angular/router';
 import { interval, Subscription, switchMap } from 'rxjs';
 import { BatchService } from '../../services/batch.service';
-import { Batch, BatchStatus } from '../../models/batch.model';
+import { Batch } from '../../models/batch.model';
 
 @Component({
   selector: 'app-dashboard',
@@ -30,7 +30,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.loadBatches();
-    // Poll every 10 seconds while there are active jobs
     this.pollSub = interval(10000).pipe(
       switchMap(() => this.batchService.getBatches())
     ).subscribe(batches => this.batches.set(batches));
@@ -49,8 +48,12 @@ export class DashboardComponent implements OnInit, OnDestroy {
     return Math.round((batch.processedDocuments / batch.totalDocuments) * 100);
   }
 
-  statusPillClass(status: BatchStatus): string {
-    const map: Record<BatchStatus, string> = {
+  shortId(uuid: string): string {
+    return uuid.slice(0, 8).toUpperCase();
+  }
+
+  statusPillClass(status: string): string {
+    const map: Record<string, string> = {
       pending:    'bg-surface-container-highest text-on-surface-variant',
       processing: 'bg-tertiary-fixed-dim text-on-tertiary-fixed-variant',
       completed:  'bg-primary-fixed text-on-primary-fixed',
@@ -60,8 +63,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
     return map[status] ?? map['pending'];
   }
 
-  statusIcon(status: BatchStatus): string {
-    const map: Record<BatchStatus, string> = {
+  statusIcon(status: string): string {
+    const map: Record<string, string> = {
       pending:    'schedule',
       processing: 'progress_activity',
       completed:  'check_circle',

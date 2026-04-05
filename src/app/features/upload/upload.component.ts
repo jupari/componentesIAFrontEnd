@@ -98,7 +98,7 @@ export class UploadComponent {
     this.batchService.createBatch(this.selectedTemplateId(), files).subscribe({
       next: batch => {
         this.isSubmitting.set(false);
-        this.toast.success(`Batch ${batch.id} created — ${files.length} document(s) queued.`);
+        this.toast.success(`Batch ${batch.batchId} created — ${files.length} document(s) queued.`);
         this.router.navigate(['/dashboard']);
       },
       error: () => {

@@ -1,21 +1,20 @@
+/** Matches FieldResultDto */
 export interface FieldResult {
-  key: string;
-  label: string;
-  value: string;
-  confidence: number;
-  type: string;
+  fieldKey: string;
+  rawValue?: string | null;
+  normalizedValue?: string | null;
+  confidence?: number | null;
+  isValid: boolean;
+  validationMessage?: string | null;
 }
 
+/** Matches JobResultDto */
 export interface Result {
-  id: string;
-  jobId: string;
-  batchId: string;
-  documentName: string;
-  templateId: string;
-  templateName: string;
-  processedAt: string;
-  durationMs: number;
-  overallConfidence: number;
-  status: 'completed' | 'failed' | 'partial';
+  resultId: string;
+  rawResponse?: string | null;
+  normalizedJson?: string | null;
+  validationStatus?: string | null;
+  confidenceScore?: number | null;
+  createdAt: string;
   fields: FieldResult[];
 }

@@ -1,19 +1,22 @@
 export type BatchStatus = 'pending' | 'processing' | 'completed' | 'failed' | 'partial';
 
+/** Matches BatchResponseDto from the API */
 export interface Batch {
-  id: string;
+  batchId: string;
   templateId: string;
-  templateName: string;
-  status: BatchStatus;
+  uploadedBy?: string | null;
+  status: string;
   totalDocuments: number;
   processedDocuments: number;
   failedDocuments: number;
   createdAt: string;
-  updatedAt: string;
-  createdBy: string;
+  jobs?: JobSummary[];
 }
 
-export interface CreateBatchRequest {
-  templateId: string;
-  files: File[];
+export interface JobSummary {
+  jobId: string;
+  fileName?: string | null;
+  status?: string | null;
+  attempts: number;
+  createdAt: string;
 }

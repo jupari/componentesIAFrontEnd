@@ -14,8 +14,8 @@ export class LoginComponent {
   private router = inject(Router);
 
   readonly form = this.fb.group({
-    email:    ['', [Validators.required, Validators.email]],
-    password: ['', [Validators.required, Validators.minLength(6)]]
+    userNameOrEmail: ['', [Validators.required]],
+    password:        ['', [Validators.required, Validators.minLength(6)]]
   });
 
   readonly isLoading    = signal(false);
@@ -34,14 +34,14 @@ export class LoginComponent {
     this.isLoading.set(true);
     this.errorMessage.set(null);
 
-    const { email, password } = this.form.getRawValue();
-    const ok = this.auth.login({ email: email!, password: password! });
-
-    this.isLoading.set(false);
-    if (ok) {
-      this.router.navigate(['/dashboard']);
-    } else {
-      this.errorMessage.set('Invalid credentials. Please try again.');
-    }
+    const { userNameOrEmail, password } = this.form.getRawValue();
+    this.auth.login({ userNameOrEmail: userNameOrEmail!, password: password! }).subscribe(ok => {
+      this.isLoading.set(false);
+      if (ok) {
+        this.router.navigate(['/dashboard']);
+      } else {
+        this.errorMessage.set('Invalid credentials. Please try again.');
+      }
+    });
   }
 }
