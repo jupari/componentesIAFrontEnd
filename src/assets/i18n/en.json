@@ -84,12 +84,63 @@
       "email": "Email",
       "role": "Role",
       "lastLogin": "Last Login",
-      "status": "Status"
+      "status": "Status",
+      "actions": "Actions"
     },
     "active": "Active",
     "inactive": "Inactive",
     "noMatch": "No users match your search",
-    "showing": "Showing"
+    "showing": "Showing",
+    "deactivateDisabled": "Not available — requires PATCH /api/Auth/users/{id}",
+    "tabs": {
+      "users": "Users",
+      "roles": "Roles",
+      "permissions": "Permissions"
+    },
+    "modal": {
+      "title": "Invite User",
+      "userNameLabel": "Username",
+      "userNamePlaceholder": "e.g. jsmith",
+      "userNameRequired": "Username is required.",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "name@company.com",
+      "emailRequired": "Email is required.",
+      "emailInvalid": "Enter a valid email address.",
+      "passwordLabel": "Temporary password",
+      "passwordPlaceholder": "Minimum 6 characters",
+      "passwordMinLength": "Password must be at least 6 characters.",
+      "roleLabel": "Initial role",
+      "cancel": "Cancel",
+      "submit": "Create User",
+      "submitting": "Creating…"
+    },
+    "roles": {
+      "title": "Role Management",
+      "subtitle": "Define system roles and the permissions associated with each one.",
+      "newRole": "New Role",
+      "permissions": "Permissions",
+      "noRoles": "No roles defined",
+      "createTitle": "Create Role",
+      "nameLabel": "Role name",
+      "namePlaceholder": "e.g. auditor",
+      "nameRequired": "Name is required.",
+      "descLabel": "Description",
+      "descPlaceholder": "Describe the responsibilities of this role",
+      "cancel": "Cancel",
+      "save": "Save Role",
+      "saving": "Saving…"
+    },
+    "permissions": {
+      "title": "Permissions Catalogue",
+      "subtitle": "All system permissions and the roles that have them assigned.",
+      "category": {
+        "batches": "Batches",
+        "templates": "Templates",
+        "users": "Users",
+        "results": "Results"
+      },
+      "rolesWithAccess": "Roles with access"
+    }
   },
   "templates": {
     "title": "Templates Library",

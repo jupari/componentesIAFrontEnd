@@ -1,12 +1,21 @@
-import { User, UserRole } from './auth.model';
+import { UserRole } from './auth.model';
 
-export interface UserListItem extends User {
+/** Matches what GET /api/Auth/users will return (Etapa 2) */
+export interface UserListItem {
+  id: string;
+  userName: string;
+  email: string;
+  name: string;
+  role: UserRole;
+  roleId?: string;
   createdAt: string;
   lastLogin?: string;
   isActive: boolean;
 }
 
-export interface UpdateUserRoleRequest {
-  userId: string;
-  role: UserRole;
+/** POST /api/Auth/register — body */
+export interface CreateUserRequest {
+  userName: string;
+  email: string;
+  password: string;
 }

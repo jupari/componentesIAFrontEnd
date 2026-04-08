@@ -1,13 +1,11 @@
 <!-- Page header -->
-<div class="flex items-end justify-between mb-8 flex-wrap gap-4">
+<div class="flex items-end justify-between mb-6 flex-wrap gap-4">
   <div>
     <h2 class="font-headline font-extrabold text-3xl text-primary tracking-tight">{{ 'users.title' | translate }}</h2>
-    <p class="text-on-surface-variant text-sm mt-1">
-      {{ 'users.subtitle' | translate }}
-    </p>
+    <p class="text-on-surface-variant text-sm mt-1">{{ 'users.subtitle' | translate }}</p>
   </div>
   @if (isAdmin()) {
-    <button (click)="inviteUser()"
+    <button (click)="openInviteModal()"
             class="flex items-center gap-2 primary-gradient text-on-primary px-5 py-2.5 rounded-xl shadow-lg font-semibold text-sm hover:opacity-90 transition-opacity">
       <span class="material-symbols-outlined text-[20px]">person_add</span>
       {{ 'users.inviteUser' | translate }}
@@ -16,7 +14,7 @@
 </div>
 
 <!-- Stats -->
-<section class="grid grid-cols-3 gap-4 mb-8">
+<section class="grid grid-cols-3 gap-4 mb-6">
   <div class="bg-surface-container-lowest p-5 rounded-xl ghost-border">
     <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">{{ 'users.stats.total' | translate }}</p>
     <p class="text-3xl font-headline font-extrabold text-primary">{{ stats().total }}</p>
@@ -31,111 +29,408 @@
   </div>
 </section>
 
-<!-- User list card -->
-<div class="bg-surface-container-lowest rounded-2xl ghost-border overflow-hidden">
-  <!-- Search bar -->
-  <div class="px-6 py-4 bg-surface-container-low/60 flex items-center justify-between gap-4 border-b border-outline-variant/10">
-    <h3 class="font-headline font-bold text-on-surface">{{ 'users.registeredReviewers' | translate }}</h3>
-    <div class="relative w-60">
-      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
-      <input [value]="search()"
-             (input)="search.set($any($event.target).value)"
-             placeholder="{{ 'users.searchPlaceholder' | translate }}"
-             class="w-full bg-surface-container-low rounded-full pl-9 pr-4 py-2 text-xs border-none focus:ring-2 focus:ring-primary/20 focus:outline-none" />
-    </div>
-  </div>
+<!-- Tab navigation -->
+<nav class="flex gap-1 mb-6 bg-surface-container-low p-1 rounded-xl w-fit">
+  @for (tab of [['users','group'],['roles','admin_panel_settings'],['permissions','lock']] ; track tab[0]) {
+    <button (click)="activeTab.set($any(tab[0]))"
+            [class]="activeTab() === tab[0]
+              ? 'bg-surface text-primary shadow-sm font-bold'
+              : 'text-on-surface-variant hover:text-on-surface'"
+            class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all">
+      <span class="material-symbols-outlined text-base">{{ tab[1] }}</span>
+      {{ 'users.tabs.' + tab[0] | translate }}
+    </button>
+  }
+</nav>
 
-  <div class="overflow-x-auto">
-    <table class="w-full text-left">
-      <thead class="bg-surface-container-low">
-        <tr class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">
-          <th class="px-6 py-4">{{ 'users.table.reviewer' | translate }}</th>
-          <th class="px-6 py-4">{{ 'users.table.email' | translate }}</th>
-          <th class="px-6 py-4">{{ 'users.table.role' | translate }}</th>
-          <th class="px-6 py-4">{{ 'users.table.lastLogin' | translate }}</th>
-          <th class="px-6 py-4">{{ 'users.table.status' | translate }}</th>
-          @if (isAdmin()) {
-            <th class="px-6 py-4"></th>
-          }
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-outline-variant/10">
-        @for (user of users(); track user.id) {
-          <tr class="hover:bg-surface-container-low/40 transition-colors group">
-            <!-- Name + initials -->
-            <td class="px-6 py-4">
-              <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold text-xs shrink-0">
-                  {{ initials(user.name) }}
-                </div>
-                <span class="text-sm font-semibold text-on-surface">{{ user.name }}</span>
-              </div>
-            </td>
-            <!-- Email -->
-            <td class="px-6 py-4 text-sm text-on-surface-variant">{{ user.email }}</td>
-            <!-- Role pill -->
-            <td class="px-6 py-4">
-              <span [class]="roleClass(user.role)"
-                    class="text-[10px] font-extrabold uppercase tracking-tighter px-2.5 py-1 rounded">
-                {{ user.role }}
-              </span>
-            </td>
-            <!-- Last login -->
-            <td class="px-6 py-4 text-xs text-on-surface-variant font-mono">
-              {{ user.lastLogin ? relativeTime(user.lastLogin) : '—' }}
-            </td>
-            <!-- Active status -->
-            <td class="px-6 py-4">
-              @if (user.isActive) {
-                <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-tertiary">
-                  <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>{{ 'users.active' | translate }}
-                </span>
-              } @else {
-                <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">
-                  <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>{{ 'users.inactive' | translate }}
-                </span>
-              }
-            </td>
-            <!-- Actions (admin only) -->
-            @if (isAdmin()) {
+<!-- ═══════════════════════════════════════════════════════════ TAB: USERS -->
+@if (activeTab() === 'users') {
+  <div class="bg-surface-container-lowest rounded-2xl ghost-border overflow-hidden">
+    <!-- Search bar -->
+    <div class="px-6 py-4 bg-surface-container-low/60 flex items-center justify-between gap-4 border-b border-outline-variant/10">
+      <h3 class="font-headline font-bold text-on-surface">{{ 'users.registeredReviewers' | translate }}</h3>
+      <div class="relative w-60">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+        <input [value]="search()"
+               (input)="search.set($any($event.target).value)"
+               placeholder="{{ 'users.searchPlaceholder' | translate }}"
+               class="w-full bg-surface-container-low rounded-full pl-9 pr-4 py-2 text-xs border-none focus:ring-2 focus:ring-primary/20 focus:outline-none" />
+      </div>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left">
+        <thead class="bg-surface-container-low">
+          <tr class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">
+            <th class="px-6 py-4">{{ 'users.table.reviewer' | translate }}</th>
+            <th class="px-6 py-4">{{ 'users.table.email' | translate }}</th>
+            <th class="px-6 py-4">{{ 'users.table.role' | translate }}</th>
+            <th class="px-6 py-4">{{ 'users.table.lastLogin' | translate }}</th>
+            <th class="px-6 py-4">{{ 'users.table.status' | translate }}</th>
+            @if (isAdmin()) { <th class="px-6 py-4">{{ 'users.table.actions' | translate }}</th> }
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant/10">
+          @for (user of users(); track user.id; let i = $index) {
+            <tr class="hover:bg-surface-container-low/40 transition-colors group">
               <td class="px-6 py-4">
-                <div class="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <select [value]="user.role"
-                          (change)="changeRole(user, $any($event.target).value)"
-                          class="text-xs bg-surface-container-low border-none rounded-lg px-2 py-1 focus:ring-1 focus:ring-primary/20 focus:outline-none cursor-pointer">
-                    <option value="admin">admin</option>
-                    <option value="analyst">analyst</option>
-                    <option value="viewer">viewer</option>
-                  </select>
-                  @if (user.isActive) {
-                    <button (click)="deactivate(user)"
-                            class="p-1.5 rounded-lg hover:bg-error-container/30 text-error transition-colors"
-                            title="Deactivate user">
-                      <span class="material-symbols-outlined text-sm">person_off</span>
-                    </button>
-                  }
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold text-xs shrink-0">
+                    {{ initials(user.name) }}
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-on-surface">{{ user.name }}</p>
+                    <p class="text-[10px] text-on-surface-variant font-mono">{{ user.userName }}</p>
+                  </div>
                 </div>
               </td>
-            }
-          </tr>
-        }
+              <td class="px-6 py-4 text-sm text-on-surface-variant">{{ user.email }}</td>
+              <td class="px-6 py-4">
+                <span [class]="roleClass(user.role)"
+                      class="text-[10px] font-extrabold uppercase tracking-tighter px-2.5 py-1 rounded">
+                  {{ user.role }}
+                </span>
+              </td>
+              <td class="px-6 py-4 text-xs text-on-surface-variant font-mono">
+                {{ user.lastLogin ? relativeTime(user.lastLogin) : '—' }}
+              </td>
+              <td class="px-6 py-4">
+                @if (user.isActive) {
+                  <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-tertiary">
+                    <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>{{ 'users.active' | translate }}
+                  </span>
+                } @else {
+                  <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">
+                    <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>{{ 'users.inactive' | translate }}
+                  </span>
+                }
+              </td>
+              @if (isAdmin()) {
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <select [value]="user.roleId ?? ''"
+                            (change)="changeRole(user, $any($event.target).value)"
+                            class="text-xs bg-surface-container-low border-none rounded-lg px-2 py-1 focus:ring-1 focus:ring-primary/20 focus:outline-none cursor-pointer">
+                      @for (r of roles(); track r.id) {
+                        <option [value]="r.id">{{ r.name }}</option>
+                      }
+                    </select>
+                    <button disabled
+                            [title]="'users.deactivateDisabled' | translate"
+                            class="p-1.5 rounded-lg text-outline cursor-not-allowed opacity-40">
+                      <span class="material-symbols-outlined text-sm">person_off</span>
+                    </button>
+                  </div>
+                </td>
+              }
+            </tr>
+          } @empty {
+            <tr>
+              <td [attr.colspan]="isAdmin() ? 6 : 5" class="px-6 py-14 text-center">
+                <div class="flex flex-col items-center gap-3">
+                  <span class="material-symbols-outlined text-4xl text-outline">manage_accounts</span>
+                  <p class="font-headline font-bold text-on-surface-variant">{{ 'users.noMatch' | translate }}</p>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
 
-        @empty {
-          <tr>
-            <td [attr.colspan]="isAdmin() ? 6 : 5" class="px-6 py-14 text-center">
-              <div class="flex flex-col items-center gap-3">
-                <span class="material-symbols-outlined text-4xl text-outline">manage_accounts</span>
-                <p class="font-headline font-bold text-on-surface-variant">{{ 'users.noMatch' | translate }}</p>
+    <div class="px-6 py-3 border-t border-outline-variant/10 bg-surface-container-low/40 text-xs text-on-surface-variant font-medium">
+      {{ 'users.showing' | translate }} {{ users().length }} / {{ allUsers().length }}
+    </div>
+  </div>
+}
+
+<!-- ═══════════════════════════════════════════════════════════ TAB: ROLES -->
+@if (activeTab() === 'roles') {
+  <div class="space-y-6">
+    <div class="flex items-center justify-between">
+      <div>
+        <h3 class="font-headline font-bold text-xl text-on-surface">{{ 'users.roles.title' | translate }}</h3>
+        <p class="text-xs text-on-surface-variant mt-0.5">{{ 'users.roles.subtitle' | translate }}</p>
+      </div>
+      @if (isAdmin()) {
+        <button (click)="openRoleModal()"
+                class="flex items-center gap-2 primary-gradient text-on-primary px-4 py-2 rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity shadow-lg">
+          <span class="material-symbols-outlined text-base">add</span>
+          {{ 'users.roles.newRole' | translate }}
+        </button>
+      }
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <!-- Role cards (left) -->
+      <div class="lg:col-span-1 space-y-3">
+        @for (role of roles(); track role.id) {
+          <button (click)="selectRole(role.id)"
+                  [class]="selectedRoleId() === role.id
+                    ? 'ring-2 ring-primary bg-primary-fixed/10'
+                    : 'bg-surface-container-lowest hover:bg-surface-container-low ghost-border'"
+                  class="w-full text-left p-4 rounded-xl transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <span [class]="roleClass(role.name)"
+                    class="text-[10px] font-extrabold uppercase tracking-tighter px-2 py-0.5 rounded">
+                {{ role.name }}
+              </span>
+              <span class="text-xs text-on-surface-variant">{{ role.permissionIds.length }} {{ 'users.roles.permissions' | translate }}</span>
+            </div>
+            <p class="text-xs text-on-surface-variant leading-relaxed">{{ role.description }}</p>
+          </button>
+        } @empty {
+          <p class="text-sm text-on-surface-variant">{{ 'users.roles.noRoles' | translate }}</p>
+        }
+      </div>
+
+      <!-- Permission toggles for selected role (right) -->
+      <div class="lg:col-span-2 bg-surface-container-lowest rounded-xl ghost-border overflow-hidden">
+        @if (selectedRoleId(); as roleId) {
+          <div class="px-5 py-4 border-b border-outline-variant/10 bg-surface-container-low/60">
+            <p class="font-headline font-bold text-on-surface text-sm">
+              {{ roles()[roles().findIndex(r => r.id === roleId)]?.name }}
+              — {{ 'users.roles.permissions' | translate }}
+            </p>
+          </div>
+          <div class="divide-y divide-outline-variant/10">
+            @for (perm of permissions(); track perm.id) {
+              <div class="px-5 py-3.5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-base text-secondary">{{ categoryIcon(perm.category) }}</span>
+                  <div>
+                    <p class="text-sm font-medium text-on-surface">{{ perm.name }}</p>
+                    <p class="text-xs text-on-surface-variant">{{ perm.description }}</p>
+                  </div>
+                </div>
+                <button (click)="togglePermission(selectedRoleId()!, perm.id, !pendingPermissions()[perm.id])"
+                        [class]="pendingPermissions()[perm.id]
+                          ? 'bg-primary w-10 justify-end'
+                          : 'bg-outline-variant w-10 justify-start'"
+                        class="relative flex items-center h-5 rounded-full p-0.5 transition-colors shrink-0">
+                  <span class="w-4 h-4 rounded-full bg-surface shadow-sm transition-all"></span>
+                </button>
               </div>
-            </td>
-          </tr>
+            }
+          </div>
+        } @else {
+          <div class="flex flex-col items-center justify-center py-16 text-on-surface-variant gap-3">
+            <span class="material-symbols-outlined text-4xl text-outline">admin_panel_settings</span>
+            <p class="text-sm">Selecciona un rol para editar sus permisos</p>
+          </div>
         }
-      </tbody>
-    </table>
+      </div>
+    </div>
   </div>
+}
 
-  <!-- Footer -->
-  <div class="px-6 py-3 border-t border-outline-variant/10 bg-surface-container-low/40 text-xs text-on-surface-variant font-medium">
-    Showing {{ users().length }} of {{ allUsers().length }} users
+<!-- ══════════════════════════════════════════════════ TAB: PERMISSIONS -->
+@if (activeTab() === 'permissions') {
+  <div class="space-y-6">
+    <div>
+      <h3 class="font-headline font-bold text-xl text-on-surface">{{ 'users.permissions.title' | translate }}</h3>
+      <p class="text-xs text-on-surface-variant mt-0.5">{{ 'users.permissions.subtitle' | translate }}</p>
+    </div>
+
+    @for (cat of ['batches','templates','users','results']; track cat) {
+      <div class="bg-surface-container-lowest rounded-xl ghost-border overflow-hidden">
+        <div class="px-5 py-3 bg-surface-container-low border-b border-outline-variant/10 flex items-center gap-2">
+          <span class="material-symbols-outlined text-base text-secondary">{{ categoryIcon(cat) }}</span>
+          <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">
+            {{ 'users.permissions.category.' + cat | translate }}
+          </p>
+        </div>
+        <div class="divide-y divide-outline-variant/10">
+          @for (perm of permissions(); track perm.id) {
+            @if (perm.category === cat) {
+              <div class="px-5 py-4 flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-sm font-semibold text-on-surface">{{ perm.name }}</p>
+                  <p class="text-xs text-on-surface-variant mt-0.5">{{ perm.description }}</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5 justify-end shrink-0">
+                  <p class="text-[10px] text-on-surface-variant w-full text-right mb-0.5">
+                    {{ 'users.permissions.rolesWithAccess' | translate }}
+                  </p>
+                  @for (roleName of rolesWithPermission(perm.id); track roleName) {
+                    <span [class]="roleClass(roleName)"
+                          class="text-[10px] font-bold uppercase tracking-tighter px-2 py-0.5 rounded">
+                      {{ roleName }}
+                    </span>
+                  } @empty {
+                    <span class="text-[10px] text-outline">—</span>
+                  }
+                </div>
+              </div>
+            }
+          }
+        </div>
+      </div>
+    }
   </div>
-</div>
+}
+
+<!-- ═══════════════════════════════════ MODAL: INVITE USER ══════════ -->
+@if (showInviteModal()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4"
+       (click)="closeInviteModal()" role="dialog" aria-modal="true">
+    <div class="absolute inset-0 bg-scrim/40 backdrop-blur-sm"></div>
+    <div class="relative bg-surface rounded-2xl shadow-2xl w-full max-w-md p-6 z-10"
+         (click)="$event.stopPropagation()">
+
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-headline font-extrabold text-xl text-on-surface">{{ 'users.modal.title' | translate }}</h3>
+        <button (click)="closeInviteModal()" class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant transition-colors">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+
+      <form [formGroup]="inviteForm" (ngSubmit)="submitInvite()" class="space-y-4">
+        <!-- userName -->
+        <div>
+          <label class="block text-xs font-semibold text-on-surface mb-1.5">
+            {{ 'users.modal.userNameLabel' | translate }}
+          </label>
+          <input formControlName="userName"
+                 [placeholder]="'users.modal.userNamePlaceholder' | translate"
+                 class="w-full bg-surface-container-low rounded-xl px-4 py-2.5 text-sm border border-outline-variant/30 focus:ring-2 focus:ring-primary/30 focus:outline-none"
+                 [class.border-error]="hasError('userName')" />
+          @if (hasError('userName')) {
+            <p class="text-xs text-error mt-1">{{ 'users.modal.userNameRequired' | translate }}</p>
+          }
+        </div>
+
+        <!-- email -->
+        <div>
+          <label class="block text-xs font-semibold text-on-surface mb-1.5">
+            {{ 'users.modal.emailLabel' | translate }}
+          </label>
+          <input formControlName="email" type="email"
+                 [placeholder]="'users.modal.emailPlaceholder' | translate"
+                 class="w-full bg-surface-container-low rounded-xl px-4 py-2.5 text-sm border border-outline-variant/30 focus:ring-2 focus:ring-primary/30 focus:outline-none"
+                 [class.border-error]="hasError('email')" />
+          @if (hasError('email')) {
+            <p class="text-xs text-error mt-1">
+              {{ inviteForm.get('email')?.hasError('required')
+                  ? ('users.modal.emailRequired' | translate)
+                  : ('users.modal.emailInvalid' | translate) }}
+            </p>
+          }
+        </div>
+
+        <!-- password -->
+        <div>
+          <label class="block text-xs font-semibold text-on-surface mb-1.5">
+            {{ 'users.modal.passwordLabel' | translate }}
+          </label>
+          <input formControlName="password" type="password"
+                 [placeholder]="'users.modal.passwordPlaceholder' | translate"
+                 class="w-full bg-surface-container-low rounded-xl px-4 py-2.5 text-sm border border-outline-variant/30 focus:ring-2 focus:ring-primary/30 focus:outline-none"
+                 [class.border-error]="hasError('password')" />
+          @if (hasError('password')) {
+            <p class="text-xs text-error mt-1">{{ 'users.modal.passwordMinLength' | translate }}</p>
+          }
+        </div>
+
+        <!-- roleId -->
+        <div>
+          <label class="block text-xs font-semibold text-on-surface mb-1.5">
+            {{ 'users.modal.roleLabel' | translate }}
+          </label>
+          <select formControlName="roleId"
+                  class="w-full bg-surface-container-low rounded-xl px-4 py-2.5 text-sm border border-outline-variant/30 focus:ring-2 focus:ring-primary/30 focus:outline-none cursor-pointer">
+            <option value="">—</option>
+            @for (r of roles(); track r.id) {
+              <option [value]="r.id">{{ r.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="flex gap-3 pt-2">
+          <button type="button" (click)="closeInviteModal()"
+                  class="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors">
+            {{ 'users.modal.cancel' | translate }}
+          </button>
+          <button type="submit" [disabled]="isSubmittingInvite()"
+                  class="flex-1 primary-gradient text-on-primary px-4 py-2.5 rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2">
+            @if (isSubmittingInvite()) {
+              <span class="material-symbols-outlined text-base animate-spin">progress_activity</span>
+              {{ 'users.modal.submitting' | translate }}
+            } @else {
+              {{ 'users.modal.submit' | translate }}
+            }
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+<!-- ═══════════════════════════════════ MODAL: CREATE ROLE ══════════ -->
+@if (showRoleModal()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4"
+       (click)="closeRoleModal()" role="dialog" aria-modal="true">
+    <div class="absolute inset-0 bg-scrim/40 backdrop-blur-sm"></div>
+    <div class="relative bg-surface rounded-2xl shadow-2xl w-full max-w-md p-6 z-10"
+         (click)="$event.stopPropagation()">
+
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-headline font-extrabold text-xl text-on-surface">{{ 'users.roles.createTitle' | translate }}</h3>
+        <button (click)="closeRoleModal()" class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant transition-colors">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+
+      <form [formGroup]="roleForm" (ngSubmit)="submitRole()" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-on-surface mb-1.5">{{ 'users.roles.nameLabel' | translate }}</label>
+          <input formControlName="name"
+                 [placeholder]="'users.roles.namePlaceholder' | translate"
+                 class="w-full bg-surface-container-low rounded-xl px-4 py-2.5 text-sm border border-outline-variant/30 focus:ring-2 focus:ring-primary/30 focus:outline-none"
+                 [class.border-error]="hasRoleFormError('name')" />
+          @if (hasRoleFormError('name')) {
+            <p class="text-xs text-error mt-1">{{ 'users.roles.nameRequired' | translate }}</p>
+          }
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-on-surface mb-1.5">{{ 'users.roles.descLabel' | translate }}</label>
+          <textarea formControlName="description" rows="2"
+                    [placeholder]="'users.roles.descPlaceholder' | translate"
+                    class="w-full bg-surface-container-low rounded-xl px-4 py-2.5 text-sm border border-outline-variant/30 focus:ring-2 focus:ring-primary/30 focus:outline-none resize-none">
+          </textarea>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-on-surface mb-2">{{ 'users.roles.permissions' | translate }}</p>
+          <div class="space-y-2">
+            @for (perm of permissions(); track perm.id) {
+              <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg hover:bg-surface-container-low transition-colors">
+                <input type="checkbox"
+                       [checked]="pendingPermissions()[perm.id]"
+                       (change)="togglePendingPermission(perm.id, $any($event.target).checked)"
+                       class="w-4 h-4 rounded accent-primary" />
+                <span class="text-sm text-on-surface">{{ perm.name }}</span>
+              </label>
+            }
+          </div>
+        </div>
+
+        <div class="flex gap-3 pt-2">
+          <button type="button" (click)="closeRoleModal()"
+                  class="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors">
+            {{ 'users.roles.cancel' | translate }}
+          </button>
+          <button type="submit" [disabled]="isSubmittingRole()"
+                  class="flex-1 primary-gradient text-on-primary px-4 py-2.5 rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2">
+            @if (isSubmittingRole()) {
+              <span class="material-symbols-outlined text-base animate-spin">progress_activity</span>
+              {{ 'users.roles.saving' | translate }}
+            } @else {
+              {{ 'users.roles.save' | translate }}
+            }
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+

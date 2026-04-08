@@ -84,12 +84,63 @@
       "email": "Correo",
       "role": "Rol",
       "lastLogin": "Último Acceso",
-      "status": "Estado"
+      "status": "Estado",
+      "actions": "Acciones"
     },
     "active": "Activo",
     "inactive": "Inactivo",
     "noMatch": "Ningún usuario coincide con la búsqueda",
-    "showing": "Mostrando"
+    "showing": "Mostrando",
+    "deactivateDisabled": "No disponible — requiere endpoint PATCH /api/Auth/users/{id}",
+    "tabs": {
+      "users": "Usuarios",
+      "roles": "Roles",
+      "permissions": "Permisos"
+    },
+    "modal": {
+      "title": "Invitar Usuario",
+      "userNameLabel": "Nombre de usuario",
+      "userNamePlaceholder": "ej. jperez",
+      "userNameRequired": "El nombre de usuario es obligatorio.",
+      "emailLabel": "Correo electrónico",
+      "emailPlaceholder": "nombre@empresa.com",
+      "emailRequired": "El correo es obligatorio.",
+      "emailInvalid": "Ingresa un correo válido.",
+      "passwordLabel": "Contraseña temporal",
+      "passwordPlaceholder": "Mínimo 6 caracteres",
+      "passwordMinLength": "La contraseña debe tener al menos 6 caracteres.",
+      "roleLabel": "Rol inicial",
+      "cancel": "Cancelar",
+      "submit": "Crear Usuario",
+      "submitting": "Creando…"
+    },
+    "roles": {
+      "title": "Gestión de Roles",
+      "subtitle": "Define los roles del sistema y los permisos asociados a cada uno.",
+      "newRole": "Nuevo Rol",
+      "permissions": "Permisos",
+      "noRoles": "No hay roles definidos",
+      "createTitle": "Crear Rol",
+      "nameLabel": "Nombre del rol",
+      "namePlaceholder": "ej. auditor",
+      "nameRequired": "El nombre es obligatorio.",
+      "descLabel": "Descripción",
+      "descPlaceholder": "Describe las responsabilidades de este rol",
+      "cancel": "Cancelar",
+      "save": "Guardar Rol",
+      "saving": "Guardando…"
+    },
+    "permissions": {
+      "title": "Catálogo de Permisos",
+      "subtitle": "Vista de todos los permisos del sistema y los roles que los tienen asignados.",
+      "category": {
+        "batches": "Lotes",
+        "templates": "Plantillas",
+        "users": "Usuarios",
+        "results": "Resultados"
+      },
+      "rolesWithAccess": "Roles con acceso"
+    }
   },
   "templates": {
     "title": "Biblioteca de Plantillas",

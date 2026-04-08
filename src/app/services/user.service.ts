@@ -1,64 +1,124 @@
-import { Injectable } from '@angular/core';
-import { of } from 'rxjs';
-import { UserListItem } from '../models/user.model';
+import { inject, Injectable } from '@angular/core';
+import { HttpClient, HttpContext } from '@angular/common/http';
+import { Observable, of, tap } from 'rxjs';
+import { map, catchError } from 'rxjs/operators';
+import { UserListItem, CreateUserRequest } from '../models/user.model';
+import { SILENT_REQUEST } from '../core/interceptors/api.interceptor';
 import { UserRole } from '../models/auth.model';
 
-const MOCK_USERS: UserListItem[] = [
-  {
-    id: 'USR-001',
-    name: 'Elena Langford',
-    email: 'e.langford@ledger.ai',
-    role: 'admin' as UserRole,
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 90).toISOString(),
-    lastLogin: new Date(Date.now() - 1000 * 60 * 30).toISOString(),
-    isActive: true
-  },
-  {
-    id: 'USR-002',
-    name: 'Marcus Chen',
-    email: 'm.chen@ledger.ai',
-    role: 'analyst' as UserRole,
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 60).toISOString(),
-    lastLogin: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(),
-    isActive: true
-  },
-  {
-    id: 'USR-003',
-    name: 'Saffron Mills',
-    email: 's.mills@ledger.ai',
-    role: 'analyst' as UserRole,
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 30).toISOString(),
-    lastLogin: new Date(Date.now() - 1000 * 60 * 60 * 24 * 5).toISOString(),
-    isActive: false
-  },
-  {
-    id: 'USR-004',
-    name: 'Tobias Reeves',
-    email: 't.reeves@ledger.ai',
-    role: 'viewer' as UserRole,
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 14).toISOString(),
-    lastLogin: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
-    isActive: true
-  }
-];
+const USERS_KEY = 'ledger_users';
+
+/** Shape returned by GET /api/Auth/users */
+interface UserApiItem {
+  id: string;
+  userName: string;
+  email: string;
+  isActive: boolean;
+  createdAt: string;
+  roles: string[];
+}
 
 @Injectable({ providedIn: 'root' })
 export class UserService {
-  private _users = [...MOCK_USERS];
+  private http = inject(HttpClient);
+  private silentCtx = new HttpContext().set(SILENT_REQUEST, true);
 
-  getUsers() {
-    return of([...this._users]);
+  // ── Read ─────────────────────────────────────────────────────────────────
+
+  getUsers(): Observable<UserListItem[]> {
+    return this.http.get<UserApiItem[]>('/api/Auth/users', { context: this.silentCtx }).pipe(
+      map(items => items.map(u => this.mapUser(u))),
+      tap(users => localStorage.setItem(USERS_KEY, JSON.stringify(users))),
+      catchError(() => of(this.loadUsersSync()))
+    );
   }
 
-  updateRole(userId: string, role: UserRole) {
-    const user = this._users.find(u => u.id === userId);
-    if (user) user.role = role;
-    return of(void 0);
+  loadUsersSync(): UserListItem[] {
+    return this.loadUsers();
   }
 
-  deactivate(userId: string) {
-    const user = this._users.find(u => u.id === userId);
-    if (user) user.isActive = false;
-    return of(void 0);
+  // ── Write (real API calls) ───────────────────────────────────────────────
+
+  /** POST /api/Auth/register */
+  registerUser(req: CreateUserRequest): Observable<void> {
+    return this.http.post<void>('/api/Auth/register', req).pipe(
+      tap(() => {
+        const newUser: UserListItem = {
+          id:        crypto.randomUUID(),
+          userName:  req.userName,
+          email:     req.email,
+          name:      req.userName,
+          role:      'viewer',
+          createdAt: new Date().toISOString(),
+          isActive:  true
+        };
+        this.saveUser(newUser);
+      })
+    );
+  }
+
+  /** POST /api/Auth/assign-role?userId=&roleId= */
+  assignRole(userId: string, roleId: string): Observable<void> {
+    return this.http.post<void>(
+      `/api/Auth/assign-role?userId=${userId}&roleId=${roleId}`,
+      {}
+    ).pipe(
+      tap(() => this.updateUserRoleInCache(userId, roleId))
+    );
+  }
+
+  /** PATCH /api/Auth/users/{userId}/status */
+  setUserStatus(userId: string, isActive: boolean): Observable<void> {
+    return this.http.patch<void>(
+      `/api/Auth/users/${userId}/status`,
+      { isActive }
+    ).pipe(
+      tap(() => {
+        const users = this.loadUsers();
+        const user = users.find(u => u.id === userId);
+        if (user) {
+          user.isActive = isActive;
+          localStorage.setItem(USERS_KEY, JSON.stringify(users));
+        }
+      })
+    );
+  }
+
+  // ── localStorage helpers ─────────────────────────────────────────────────
+
+  private mapUser(u: UserApiItem): UserListItem {
+    return {
+      id:        u.id,
+      userName:  u.userName,
+      email:     u.email,
+      name:      u.userName,
+      role:      (u.roles[0]?.toLowerCase() as UserRole) ?? 'viewer',
+      createdAt: u.createdAt,
+      isActive:  u.isActive
+    };
+  }
+
+  private loadUsers(): UserListItem[] {
+    try {
+      return JSON.parse(localStorage.getItem(USERS_KEY) ?? '[]') as UserListItem[];
+    } catch { return []; }
+  }
+
+  private saveUser(user: UserListItem): void {
+    const users = this.loadUsers();
+    if (!users.find(u => u.email === user.email)) {
+      users.unshift(user);
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    }
+  }
+
+  private updateUserRoleInCache(userId: string, roleId: string): void {
+    const users = this.loadUsers();
+    const user = users.find(u => u.id === userId);
+    if (user) {
+      user.roleId = roleId;
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    }
   }
 }
+
