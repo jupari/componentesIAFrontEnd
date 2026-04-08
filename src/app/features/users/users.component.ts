@@ -5,10 +5,11 @@ import { ToastService } from '../../services/toast.service';
 import { AuthService } from '../../services/auth.service';
 import { UserListItem } from '../../models/user.model';
 import { UserRole } from '../../models/auth.model';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-users',
-  imports: [],
+  imports: [TranslatePipe],
   templateUrl: './users.component.html'
 })
 export class UsersComponent {

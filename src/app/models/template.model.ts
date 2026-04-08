@@ -22,6 +22,7 @@ export interface Template {
   modelName?: string | null;
   isActive: boolean;
   createdAt: string;
+  sampleDocumentPath?: string | null;
   fields: Field[];
 }
 

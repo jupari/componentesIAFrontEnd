@@ -1,0 +1,163 @@
+{
+  "app": {
+    "tagline": "Inteligencia Documental"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "uploadBatch": "Subir Lote",
+    "templates": "Plantillas",
+    "usersAndRoles": "Usuarios y Roles",
+    "signOut": "Cerrar Sesión"
+  },
+  "login": {
+    "tagline": "Inteligencia Documental Precisa",
+    "usernameLabel": "Usuario o Correo",
+    "usernamePlaceholder": "nombre@empresa.com",
+    "usernameRequired": "El usuario o correo es obligatorio.",
+    "passwordLabel": "Contraseña",
+    "passwordMinLength": "La contraseña debe tener al menos 6 caracteres.",
+    "loginButton": "Acceder",
+    "invalidCredentials": "Credenciales incorrectas. Inténtalo de nuevo."
+  },
+  "dashboard": {
+    "systemNominal": "Sistema Operativo",
+    "processingActive": "Procesamiento Activo",
+    "newBatch": "Nuevo Lote",
+    "stats": {
+      "total": "Total de Lotes",
+      "completed": "Completados",
+      "inProgress": "En Proceso",
+      "failed": "Fallidos",
+      "done": "Listo",
+      "active": "Activo",
+      "needsAttention": "Requiere atención"
+    },
+    "recentBatches": "Lotes Recientes",
+    "table": {
+      "batchId": "ID de Lote",
+      "template": "Plantilla",
+      "status": "Estado",
+      "progress": "Progreso",
+      "created": "Creado"
+    },
+    "empty": {
+      "title": "Sin lotes todavía",
+      "action": "Crea tu primer lote →"
+    },
+    "findBatch": "Buscar Lote",
+    "trackTitle": "Rastrear lote existente",
+    "trackSubtitle": "Ingresa el UUID de un lote creado desde otra sesión o herramienta para añadirlo al dashboard.",
+    "trackPlaceholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "trackAdd": "Añadir"
+  },
+  "upload": {
+    "title": "Ingestar Nuevo Dataset",
+    "subtitle": "Inicia un nuevo lote de procesamiento seleccionando una plantilla y subiendo tus documentos. Nuestra IA mapeará automáticamente los valores a la estructura JSON definida.",
+    "batchConfig": "Configuración del Lote",
+    "processingTemplate": "Plantilla de Procesamiento",
+    "selectTemplate": "Selecciona una plantilla…",
+    "selectedTemplate": "Plantilla seleccionada",
+    "workflow": "Flujo Asíncrono",
+    "dropTitle": "Arrastra archivos aquí para ingestar",
+    "dropRelease": "Suelta para añadir archivos",
+    "dropSubtitle": "PDF o imágenes (JPEG, PNG, WebP, TIFF). Máx. 20 MB por archivo.",
+    "browseFiles": "Examinar Archivos",
+    "queue": "Cola",
+    "invalid": "inválido",
+    "clearAll": "Limpiar todo",
+    "processing": "Procesando…",
+    "launchBatch": "Lanzar Lote"
+  },
+  "users": {
+    "title": "Gestión de Usuarios",
+    "subtitle": "Configura los roles de acceso y permisos de revisión para el motor de extracción.",
+    "inviteUser": "Invitar Usuario",
+    "stats": {
+      "total": "Total Usuarios",
+      "active": "Activos",
+      "admins": "Admins"
+    },
+    "registeredReviewers": "Revisores Registrados",
+    "searchPlaceholder": "Buscar por nombre o correo…",
+    "table": {
+      "reviewer": "Revisor",
+      "email": "Correo",
+      "role": "Rol",
+      "lastLogin": "Último Acceso",
+      "status": "Estado"
+    },
+    "active": "Activo",
+    "inactive": "Inactivo",
+    "noMatch": "Ningún usuario coincide con la búsqueda",
+    "showing": "Mostrando"
+  },
+  "templates": {
+    "title": "Biblioteca de Plantillas",
+    "subtitle": "Gestiona los esquemas de extracción utilizados para procesar tus documentos.",
+    "newTemplate": "Nueva Plantilla",
+    "table": {
+      "name": "Nombre",
+      "fields": "Campos",
+      "created": "Creado",
+      "actions": "Acciones"
+    },
+    "empty": {
+      "title": "Sin plantillas todavía",
+      "action": "Crea tu primera plantilla →"
+    },
+    "configure": "Configurar",
+    "delete": "Eliminar"
+  },
+  "templateConfig": {
+    "newTitle": "Nueva Plantilla",
+    "editTitle": "Editar Plantilla",
+    "nameLabel": "Nombre de la Plantilla",
+    "namePlaceholder": "Ej: Factura estándar",
+    "fields": "Campos de Extracción",
+    "addField": "Añadir Campo",
+    "save": "Guardar Plantilla",
+    "saving": "Guardando…",
+    "cancel": "Cancelar",
+    "sampleDoc": "Documento de Muestra",
+    "field": {
+      "label": "Etiqueta",
+      "key": "Clave",
+      "type": "Tipo",
+      "description": "Descripción",
+      "required": "Obligatorio",
+      "remove": "Eliminar campo"
+    }
+  },
+  "batches": {
+    "title": "Detalle del Lote",
+    "back": "Volver",
+    "status": "Estado",
+    "created": "Creado",
+    "template": "Plantilla",
+    "documents": "Documentos",
+    "jobs": "Trabajos",
+    "table": {
+      "jobId": "ID Trabajo",
+      "file": "Archivo",
+      "status": "Estado",
+      "created": "Creado",
+      "actions": "Acciones"
+    },
+    "empty": "Sin trabajos en este lote",
+    "viewResults": "Ver Resultados"
+  },
+  "results": {
+    "title": "Resultado de Extracción",
+    "back": "Volver",
+    "file": "Archivo",
+    "status": "Estado",
+    "template": "Plantilla",
+    "fields": "Campos",
+    "json": "JSON",
+    "raw": "Texto",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "download": "Descargar",
+    "noData": "Sin datos de extracción disponibles"
+  }
+}

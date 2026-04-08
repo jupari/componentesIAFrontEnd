@@ -2,16 +2,18 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TranslatePipe],
   templateUrl: './login.component.html'
 })
 export class LoginComponent {
   private fb     = inject(FormBuilder);
   private auth   = inject(AuthService);
   private router = inject(Router);
+  private translate = inject(TranslateService);
 
   readonly form = this.fb.group({
     userNameOrEmail: ['', [Validators.required]],
@@ -40,7 +42,7 @@ export class LoginComponent {
       if (ok) {
         this.router.navigate(['/dashboard']);
       } else {
-        this.errorMessage.set('Invalid credentials. Please try again.');
+        this.translate.get('login.invalidCredentials').subscribe(msg => this.errorMessage.set(msg));
       }
     });
   }

@@ -1,0 +1,344 @@
+@if (jobs(); as jobList) {
+
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <a [routerLink]="['/batches', batchId()]"
+         class="p-1.5 rounded-lg hover:bg-surface-container-high transition-colors text-on-surface-variant">
+        <span class="material-symbols-outlined text-xl">arrow_back</span>
+      </a>
+      <div class="min-w-0">
+        <h1 class="font-headline font-bold text-xl text-primary tracking-tight">
+          Extraction Results
+        </h1>
+        <p class="text-xs text-on-surface-variant mt-0.5 font-mono">
+          Batch {{ batchId() | slice:0:8 | uppercase }}
+        </p>
+      </div>
+    </div>
+
+    <button (click)="exportAllJson()"
+            class="flex items-center gap-1.5 px-4 py-1.5 text-xs font-bold text-on-primary bg-primary rounded-lg shadow-sm hover:opacity-90 transition-opacity">
+      <span class="material-symbols-outlined text-sm">download</span>
+      Export All
+    </button>
+  </div>
+
+  <!-- Stats row -->
+  <div class="grid grid-cols-4 gap-3 mb-6">
+    <div class="bg-surface-container-lowest rounded-xl p-4 ghost-border">
+      <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-1">Total</p>
+      <p class="text-2xl font-headline font-extrabold text-primary">{{ stats().total }}</p>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl p-4 ghost-border">
+      <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-1">Completed</p>
+      <p class="text-2xl font-headline font-extrabold text-tertiary">{{ stats().completed }}</p>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl p-4 ghost-border">
+      <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-1">Failed</p>
+      <p class="text-2xl font-headline font-extrabold"
+         [class.text-error]="stats().failed > 0"
+         [class.text-on-surface-variant]="stats().failed === 0">
+        {{ stats().failed }}
+      </p>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl p-4 ghost-border">
+      <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-1">Pending</p>
+      <p class="text-2xl font-headline font-extrabold text-secondary">{{ stats().pending }}</p>
+    </div>
+  </div>
+
+  <!-- Split-pane -->
+  <div class="flex gap-4" style="min-height: calc(100vh - 20rem)">
+
+    <!-- Left: job list -->
+    <div class="w-80 shrink-0 flex flex-col gap-2">
+      @for (job of jobList; track job.jobId) {
+        <button (click)="selectJob(job.jobId)"
+                class="w-full text-left rounded-xl p-4 ghost-border transition-colors"
+                [class.bg-primary-fixed]="selectedJobId() === job.jobId"
+                [class.bg-surface-container-lowest]="selectedJobId() !== job.jobId"
+                [class.hover:bg-surface-container-high]="selectedJobId() !== job.jobId">
+
+          <div class="flex items-start gap-3">
+            <!-- Status icon -->
+            <span class="material-symbols-outlined text-xl shrink-0 mt-0.5"
+                  [class.text-tertiary]="job.status?.toLowerCase() === 'completed'"
+                  [class.text-error]="job.status?.toLowerCase() === 'failed'"
+                  [class.text-secondary]="job.status?.toLowerCase() === 'processing' || job.status?.toLowerCase() === 'retrying'"
+                  [class.text-on-surface-variant]="job.status?.toLowerCase() === 'pending'">
+              {{ statusIcon(job.status) }}
+            </span>
+
+            <div class="flex-1 min-w-0">
+              <!-- File name -->
+              <p class="text-sm font-semibold text-on-surface truncate"
+                 [title]="job.fileName ?? ''">
+                {{ job.fileName ?? 'Unknown file' }}
+              </p>
+
+              <!-- Job ID + date -->
+              <p class="text-[10px] text-on-surface-variant font-mono mt-0.5">
+                {{ shortId(job.jobId) }} · {{ job.createdAt | date:'shortTime' }}
+              </p>
+
+              <!-- Bottom row: status pill + confidence -->
+              <div class="flex items-center gap-2 mt-2 flex-wrap">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-widest"
+                      [class]="statusPillClass(job.status)">
+                  {{ job.status }}
+                </span>
+
+                @if (overallConfidence(job); as conf) {
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded"
+                        [class]="confidenceColor(conf)">
+                    {{ (conf * 100).toFixed(0) }}%
+                  </span>
+                }
+
+                @if (job.result?.fields?.length) {
+                  <span class="text-[10px] text-on-surface-variant">
+                    {{ job.result!.fields!.length }} fields
+                  </span>
+                }
+              </div>
+            </div>
+          </div>
+        </button>
+      }
+    </div>
+
+    <!-- Right: detail panel -->
+    <div class="flex-1 bg-surface-container-lowest rounded-xl ghost-border flex flex-col overflow-hidden">
+
+      @if (selectedJob(); as job) {
+
+        <!-- Panel header -->
+        <div class="flex items-center justify-between px-5 py-3 border-b border-outline-variant/10 bg-surface-container-low/50">
+          <div class="min-w-0">
+            <p class="text-sm font-bold text-on-surface truncate" [title]="job.fileName ?? ''">
+              {{ job.fileName ?? 'Unknown file' }}
+            </p>
+            <p class="text-[10px] text-on-surface-variant font-mono mt-0.5">
+              Job {{ shortId(job.jobId) }}
+              @if (job.provider) { · {{ job.provider }} }
+              @if (job.model) { · {{ job.model }} }
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            @if (job.result) {
+              <button (click)="exportSelectedJson()"
+                      class="flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-on-primary bg-primary rounded-lg hover:opacity-90 transition-opacity">
+                <span class="material-symbols-outlined text-sm">download</span>
+                Export
+              </button>
+            }
+          </div>
+        </div>
+
+        @if (job.status?.toLowerCase() === 'failed') {
+
+          <!-- ── Failed job ── -->
+          <div class="flex-1 overflow-y-auto p-6 space-y-5">
+            <div class="rounded-xl bg-error-container/20 border border-error/20 p-5 space-y-4">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-error text-2xl">error</span>
+                <p class="text-sm font-extrabold text-error uppercase tracking-wider">Extraction Failed</p>
+              </div>
+
+              @if (job.errorMessage) {
+                <div class="bg-surface-container-highest/60 rounded-lg p-4">
+                  <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Error Message</p>
+                  <p class="text-sm font-mono text-on-surface break-all leading-relaxed">{{ job.errorMessage }}</p>
+                </div>
+              }
+
+              <div class="grid grid-cols-2 gap-x-6 gap-y-2 text-xs text-on-surface-variant">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-widest block mb-0.5">Attempts</span>
+                  <span class="text-on-surface font-semibold">{{ job.attempts }}</span>
+                </div>
+                @if (job.provider) {
+                  <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest block mb-0.5">Provider</span>
+                    <span class="text-on-surface font-semibold">{{ job.provider }}</span>
+                  </div>
+                }
+                @if (job.model) {
+                  <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest block mb-0.5">Model</span>
+                    <span class="text-on-surface font-mono">{{ job.model }}</span>
+                  </div>
+                }
+                @if (job.startedAt) {
+                  <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest block mb-0.5">Started</span>
+                    <span class="text-on-surface font-semibold">{{ job.startedAt | date:'mediumTime' }}</span>
+                  </div>
+                }
+                @if (job.finishedAt) {
+                  <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest block mb-0.5">Finished</span>
+                    <span class="text-on-surface font-semibold">{{ job.finishedAt | date:'mediumTime' }}</span>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+
+        } @else if (job.result; as result) {
+
+          <!-- ── Completed job: tabs ── -->
+          <div class="flex items-center gap-1 p-1.5 bg-surface-container-low/60 border-b border-outline-variant/10">
+            <button (click)="setTab('fields')"
+                    class="flex-1 py-1.5 text-xs font-bold rounded-lg transition-colors"
+                    [class.text-primary]="activeTab() === 'fields'"
+                    [class.bg-surface-container-lowest]="activeTab() === 'fields'"
+                    [class.shadow-sm]="activeTab() === 'fields'"
+                    [class.text-on-surface-variant]="activeTab() !== 'fields'"
+                    [class.hover:bg-surface-container]="activeTab() !== 'fields'">
+              Extracted Fields
+            </button>
+            <button (click)="setTab('json')"
+                    class="flex-1 py-1.5 text-xs font-bold rounded-lg transition-colors"
+                    [class.text-primary]="activeTab() === 'json'"
+                    [class.bg-surface-container-lowest]="activeTab() === 'json'"
+                    [class.shadow-sm]="activeTab() === 'json'"
+                    [class.text-on-surface-variant]="activeTab() !== 'json'"
+                    [class.hover:bg-surface-container]="activeTab() !== 'json'">
+              Normalized JSON
+            </button>
+            <button (click)="setTab('raw')"
+                    class="flex-1 py-1.5 text-xs font-bold rounded-lg transition-colors"
+                    [class.text-primary]="activeTab() === 'raw'"
+                    [class.bg-surface-container-lowest]="activeTab() === 'raw'"
+                    [class.shadow-sm]="activeTab() === 'raw'"
+                    [class.text-on-surface-variant]="activeTab() !== 'raw'"
+                    [class.hover:bg-surface-container]="activeTab() !== 'raw'">
+              Raw AI Response
+            </button>
+          </div>
+
+          <!-- Tab: Extracted Fields -->
+          @if (activeTab() === 'fields') {
+            <div class="flex-1 overflow-y-auto p-5 space-y-4">
+
+              <!-- Meta row -->
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">
+                    {{ result.validationStatus ?? 'N/A' }}
+                  </span>
+                  @if (result.confidenceScore !== null && result.confidenceScore !== undefined) {
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded"
+                          [class]="confidenceColor(result.confidenceScore)">
+                      {{ (result.confidenceScore * 100).toFixed(1) }}% confidence
+                    </span>
+                  }
+                </div>
+                <span class="text-[10px] text-on-surface-variant font-mono">
+                  {{ result.fields?.length ?? 0 }} fields · {{ result.createdAt | date:'mediumTime' }}
+                </span>
+              </div>
+
+              <!-- Fields list -->
+              @for (field of result.fields; track field.fieldKey) {
+                <div>
+                  <div class="flex items-end justify-between mb-1">
+                    <label class="text-[11px] font-bold text-on-surface-variant uppercase tracking-tight">
+                      {{ field.fieldKey }}
+                    </label>
+                    <div class="flex items-center gap-2">
+                      @if (!field.isValid) {
+                        <span class="text-[9px] font-bold text-error uppercase tracking-widest">Invalid</span>
+                      }
+                      @if (field.confidence !== null && field.confidence !== undefined) {
+                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded"
+                              [class]="confidenceColor(field.confidence)">
+                          {{ (field.confidence * 100).toFixed(1) }}%
+                        </span>
+                      }
+                    </div>
+                  </div>
+
+                  <!-- Confidence bar -->
+                  @if (field.confidence !== null && field.confidence !== undefined) {
+                    <div class="h-0.5 bg-surface-container-high rounded-full mb-1.5 overflow-hidden">
+                      <div class="h-full rounded-full transition-all"
+                           [class]="confidenceBg(field.confidence)"
+                           [style.width.%]="(field.confidence * 100)">
+                      </div>
+                    </div>
+                  }
+
+                  <div class="relative">
+                    <input [value]="fieldValue(field)"
+                           readonly
+                           class="w-full bg-surface-container-low rounded-lg px-3 py-2 text-sm font-medium text-on-surface focus:outline-none border-none"
+                           [class.ring-1]="!field.isValid"
+                           [class.ring-error]="!field.isValid" />
+                    @if (!field.isValid) {
+                      <span class="material-symbols-outlined absolute right-2 top-2 text-error text-[16px]">warning</span>
+                    }
+                  </div>
+
+                  @if (field.validationMessage) {
+                    <p class="text-[10px] text-error mt-1 ml-1">{{ field.validationMessage }}</p>
+                  }
+                </div>
+              }
+            </div>
+          }
+
+          <!-- Tab: Normalized JSON -->
+          @if (activeTab() === 'json') {
+            <div class="flex-1 overflow-auto p-5">
+              <pre class="json-block text-[11px] leading-relaxed whitespace-pre-wrap break-all">{{ jsonPreview() }}</pre>
+            </div>
+          }
+
+          <!-- Tab: Raw AI Response -->
+          @if (activeTab() === 'raw') {
+            <div class="flex-1 overflow-auto p-5">
+              <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-3">
+                Raw response from AI model
+              </p>
+              <pre class="json-block text-[11px] leading-relaxed whitespace-pre-wrap break-all">{{ rawJson() }}</pre>
+            </div>
+          }
+
+        } @else {
+
+          <!-- No result yet (pending/processing) -->
+          <div class="flex-1 flex flex-col items-center justify-center gap-3 text-on-surface-variant p-8">
+            <span class="material-symbols-outlined text-4xl animate-pulse">hourglass_top</span>
+            <p class="font-headline font-bold">Processing…</p>
+            <p class="text-xs text-center">This job is still running. Refresh the page once it completes.</p>
+          </div>
+
+        }
+
+      } @else {
+
+        <!-- No job selected -->
+        <div class="flex-1 flex flex-col items-center justify-center gap-3 text-on-surface-variant p-8">
+          <span class="material-symbols-outlined text-5xl">touch_app</span>
+          <p class="font-headline font-bold text-lg">Select a job</p>
+          <p class="text-sm text-center">Click any job on the left to see its extraction results here.</p>
+        </div>
+
+      }
+
+    </div>
+  </div>
+
+} @else {
+
+  <!-- Loading state -->
+  <div class="flex flex-col items-center justify-center h-64 gap-4">
+    <span class="material-symbols-outlined text-4xl text-outline animate-pulse">data_object</span>
+    <p class="font-headline font-bold text-on-surface-variant">Loading results…</p>
+  </div>
+
+}

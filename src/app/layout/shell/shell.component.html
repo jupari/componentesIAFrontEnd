@@ -6,7 +6,7 @@
     </div>
     <div>
       <h1 class="font-headline font-extrabold text-sm tracking-tighter text-primary uppercase">The Ledger</h1>
-      <p class="text-xs text-on-surface-variant">Document Intelligence</p>
+      <p class="text-xs text-on-surface-variant">{{ 'app.tagline' | translate }}</p>
     </div>
   </div>
 
@@ -15,27 +15,30 @@
     <a routerLink="/dashboard" routerLinkActive="bg-secondary-container text-primary font-semibold"
        class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container transition-colors text-sm font-body">
       <span class="material-symbols-outlined text-xl">dashboard</span>
-      Dashboard
+      {{ 'nav.dashboard' | translate }}
     </a>
     <a routerLink="/upload" routerLinkActive="bg-secondary-container text-primary font-semibold"
        class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container transition-colors text-sm font-body">
       <span class="material-symbols-outlined text-xl">upload_file</span>
-      Upload Batch
+      {{ 'nav.uploadBatch' | translate }}
     </a>
     <a routerLink="/templates" routerLinkActive="bg-secondary-container text-primary font-semibold"
        class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container transition-colors text-sm font-body">
       <span class="material-symbols-outlined text-xl">description</span>
-      Templates
+      {{ 'nav.templates' | translate }}
     </a>
     <a routerLink="/users" routerLinkActive="bg-secondary-container text-primary font-semibold"
        class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container transition-colors text-sm font-body">
       <span class="material-symbols-outlined text-xl">manage_accounts</span>
-      Users & Roles
+      {{ 'nav.usersAndRoles' | translate }}
     </a>
   </div>
 
   <!-- User footer -->
   <div class="px-4 py-4 border-t border-outline-variant/10">
+    <div class="flex items-center justify-center mb-4">
+      <app-language-switcher />
+    </div>
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-2 min-w-0">
         <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary text-xs font-bold uppercase shrink-0">
@@ -48,7 +51,7 @@
       </div>
       <button (click)="logout()" title="Sign out"
               class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors">
-        <span class="material-symbols-outlined text-xl">logout</span>
+        <span class="material-symbols-outlined">logout</span>
       </button>
     </div>
   </div>

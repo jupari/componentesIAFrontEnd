@@ -1,9 +1,8 @@
 <!-- Header -->
 <div class="mb-10">
-  <h1 class="text-3xl font-headline font-extrabold tracking-tighter text-primary mb-2">Ingest New Dataset</h1>
+  <h1 class="text-3xl font-headline font-extrabold tracking-tighter text-primary mb-2">{{ 'upload.title' | translate }}</h1>
   <p class="text-on-surface-variant font-body text-sm max-w-2xl leading-relaxed">
-    Initialize a new processing batch by selecting a schema template and uploading your source documentation.
-    Our AI will automatically map values to your specified JSON structure.
+    {{ 'upload.subtitle' | translate }}
   </p>
 </div>
 
@@ -13,14 +12,14 @@
   <div class="flex flex-col gap-6">
     <!-- Batch config -->
     <section class="bg-surface-container-lowest p-6 rounded-xl ghost-border">
-      <h2 class="font-headline font-bold text-on-surface mb-4">Batch Configuration</h2>
+      <h2 class="font-headline font-bold text-on-surface mb-4">{{ 'upload.batchConfig' | translate }}</h2>
       <div class="space-y-4">
         <div>
-          <label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2">Processing Template</label>
+          <label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2">{{ 'upload.processingTemplate' | translate }}</label>
           <select [value]="selectedTemplateId()"
                   (change)="selectedTemplateId.set($any($event.target).value)"
                   class="w-full bg-surface-container-low border-none rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary/20 focus:outline-none appearance-none cursor-pointer text-on-surface">
-            <option value="" disabled>Select a template…</option>
+            <option value="" disabled>{{ 'upload.selectTemplate' | translate }}</option>
             @for (t of templates(); track t.id) {
               <option [value]="t.id">{{ t.name }}</option>
             }
@@ -30,7 +29,7 @@
           <div class="bg-surface-container-low rounded-lg px-4 py-3 flex items-center gap-3">
             <span class="material-symbols-outlined text-primary text-lg">check_circle</span>
             <div>
-              <p class="text-xs text-on-surface-variant">Selected template</p>
+              <p class="text-xs text-on-surface-variant">{{ 'upload.selectedTemplate' | translate }}</p>
               <p class="text-sm font-semibold text-on-surface">{{ templateName(selectedTemplateId()) }}</p>
             </div>
           </div>
@@ -43,7 +42,7 @@
       <div class="absolute -right-4 -top-4 opacity-5">
         <span class="material-symbols-outlined text-8xl text-primary">schema</span>
       </div>
-      <h2 class="font-headline font-bold text-primary mb-5">Async Workflow</h2>
+      <h2 class="font-headline font-bold text-primary mb-5">{{ 'upload.workflow' | translate }}</h2>
       <div class="space-y-5 relative z-10">
         @for (step of [{n:1,label:'Upload',desc:'Parallel multi-file ingest',active:true},{n:2,label:'Register',desc:'Schema mapping & checksums',active:false},{n:3,label:'Process',desc:'AI OCR & field extraction',active:false},{n:4,label:'Notify',desc:'Batch completion alert',active:false}]; track step.n) {
           <div class="flex gap-4 items-start">
@@ -81,15 +80,15 @@
         <span class="material-symbols-outlined text-primary text-3xl">upload_file</span>
       </div>
       <h3 class="text-xl font-headline font-bold text-on-surface mb-1">
-        {{ isDragOver() ? 'Release to add files' : 'Drop files here to ingest' }}
+        {{ (isDragOver() ? 'upload.dropRelease' : 'upload.dropTitle') | translate }}
       </h3>
       <p class="text-on-surface-variant text-sm mb-6 max-w-xs">
-        PDF or images (JPEG, PNG, WebP, TIFF). Max {{ 20 }}MB per file.
+        {{ 'upload.dropSubtitle' | translate }}
       </p>
       <button type="button"
               class="bg-primary-container text-primary px-6 py-2.5 rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-primary-container/80 transition-colors">
         <span class="material-symbols-outlined text-sm">add</span>
-        Browse Files
+        {{ 'upload.browseFiles' | translate }}
       </button>
       <input #fileInput type="file" multiple accept=".pdf,image/*" class="hidden" (change)="onFileInput($event)" />
     </div>
@@ -109,7 +108,7 @@
             }
           </div>
           <button (click)="clearQueue()" class="text-xs font-semibold text-error hover:text-error/80 transition-colors">
-            Clear all
+            {{ 'upload.clearAll' | translate }}
           </button>
         </div>
 
@@ -146,10 +145,10 @@
               class="primary-gradient text-on-primary px-8 py-3 rounded-xl font-headline font-bold shadow-xl shadow-primary/20 flex items-center gap-2 hover:opacity-90 transition-all active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed">
         @if (isSubmitting()) {
           <span class="material-symbols-outlined animate-spin text-lg">progress_activity</span>
-          Processing…
+          {{ 'upload.processing' | translate }}
         } @else {
           <span class="material-symbols-outlined text-lg">rocket_launch</span>
-          Launch Batch
+          {{ 'upload.launchBatch' | translate }}
         }
       </button>
     </div>

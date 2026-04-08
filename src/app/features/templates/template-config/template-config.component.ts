@@ -1,7 +1,8 @@
-import { Component, inject, input, OnInit, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, ElementRef, inject, input, OnDestroy, OnInit, signal, ViewChild } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TitleCasePipe } from '@angular/common';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { TemplateService } from '../../../services/template.service';
 import { ToastService } from '../../../services/toast.service';
 import { Field, FieldType, Template, CreateFieldRequest } from '../../../models/template.model';
@@ -19,15 +20,30 @@ interface FieldForm {
   imports: [RouterLink, ReactiveFormsModule, TitleCasePipe],
   templateUrl: './template-config.component.html'
 })
-export class TemplateConfigComponent implements OnInit {
+export class TemplateConfigComponent implements OnInit, OnDestroy {
   readonly id = input<string>('');
+
+  @ViewChild('sampleInput') sampleInput!: ElementRef<HTMLInputElement>;
 
   private fb       = inject(FormBuilder);
   private service  = inject(TemplateService);
   private toast    = inject(ToastService);
+  private sanitizer = inject(DomSanitizer);
+  private router   = inject(Router);
 
   readonly isNew    = signal(false);
   readonly isSaving = signal(false);
+
+  // Sample document
+  readonly sampleFile    = signal<File | null>(null);
+  readonly sampleUrl     = signal<string | null>(null);
+  readonly sampleSafeUrl = signal<SafeResourceUrl | null>(null);
+  readonly isDragOver    = signal(false);
+
+  ngOnDestroy(): void {
+    const url = this.sampleUrl();
+    if (url) URL.revokeObjectURL(url);
+  }
 
   readonly form = this.fb.group({
     name:        ['', Validators.required],
@@ -55,6 +71,13 @@ export class TemplateConfigComponent implements OnInit {
       this.form.patchValue({ name: t.name, description: t.description });
       t.fields.forEach(f => this.addFieldFromModel(f));
       this.updatePreview();
+      if (t.sampleDocumentPath) {
+        this.service.downloadSample(templateId).subscribe(blob => {
+          const fileName = t.sampleDocumentPath!.split('/').pop() ?? 'sample.pdf';
+          const file = new File([blob], fileName, { type: blob.type || 'application/pdf' });
+          this.setSampleFile(file);
+        });
+      }
     });
   }
 
@@ -98,8 +121,52 @@ export class TemplateConfigComponent implements OnInit {
     this.jsonPreview.set(JSON.stringify(obj, null, 2));
   }
 
+  // ── Sample document handlers ─────────────────────────────────────────────
+
+  openFilePicker(): void {
+    this.sampleInput.nativeElement.click();
+  }
+
+  onFileSelected(event: Event): void {
+    const file = (event.target as HTMLInputElement).files?.[0];
+    if (file) this.setSampleFile(file);
+  }
+
+  onDragOver(event: DragEvent): void {
+    event.preventDefault();
+    this.isDragOver.set(true);
+  }
+
+  onDragLeave(): void {
+    this.isDragOver.set(false);
+  }
+
+  onDrop(event: DragEvent): void {
+    event.preventDefault();
+    this.isDragOver.set(false);
+    const file = event.dataTransfer?.files?.[0];
+    if (file) this.setSampleFile(file);
+  }
+
+  private setSampleFile(file: File): void {
+    const prev = this.sampleUrl();
+    if (prev) URL.revokeObjectURL(prev);
+    const url = URL.createObjectURL(file);
+    this.sampleFile.set(file);
+    this.sampleUrl.set(url);
+    this.sampleSafeUrl.set(this.sanitizer.bypassSecurityTrustResourceUrl(url));
+  }
+
+  removeSample(): void {
+    const url = this.sampleUrl();
+    if (url) URL.revokeObjectURL(url);
+    this.sampleFile.set(null);
+    this.sampleUrl.set(null);
+    this.sampleSafeUrl.set(null);
+    this.sampleInput.nativeElement.value = '';
+  }
+
   onSave(): void {
-    if (this.form.invalid) { this.form.markAllAsTouched(); return; }
     this.isSaving.set(true);
 
     const formVal = this.form.value;
@@ -125,7 +192,27 @@ export class TemplateConfigComponent implements OnInit {
     }));
 
     this.service.saveTemplate(template, fields).subscribe({
-      next:  () => { this.isSaving.set(false); this.toast.success('Template saved successfully.'); },
+      next:  (saved) => {
+        const file = this.sampleFile();
+        if (file) {
+          this.service.uploadSample(saved.id, file).subscribe({
+            next:  () => {
+              this.isSaving.set(false);
+              this.toast.success('Template saved successfully.');
+              if (this.isNew()) this.router.navigate(['/templates', saved.id]);
+            },
+            error: () => {
+              this.isSaving.set(false);
+              this.toast.error('Template saved but sample upload failed.');
+              if (this.isNew()) this.router.navigate(['/templates', saved.id]);
+            }
+          });
+        } else {
+          this.isSaving.set(false);
+          this.toast.success('Template saved successfully.');
+          if (this.isNew()) this.router.navigate(['/templates', saved.id]);
+        }
+      },
       error: () => { this.isSaving.set(false); this.toast.error('Failed to save template.'); }
     });
   }

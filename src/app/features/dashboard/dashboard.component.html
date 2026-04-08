@@ -2,7 +2,7 @@
 <section class="bg-surface-container-low rounded-xl p-8 flex flex-col md:flex-row justify-between items-start md:items-center relative overflow-hidden mb-8">
   <div class="z-10">
     <h1 class="text-3xl font-headline font-extrabold text-primary mb-2 tracking-tighter">
-      {{ hasActiveJobs() ? 'Processing Active' : 'System Nominal' }}
+      {{ (hasActiveJobs() ? 'dashboard.processingActive' : 'dashboard.systemNominal') | translate }}
     </h1>
     <p class="text-secondary text-sm max-w-md">
       {{ stats().processing }} batch{{ stats().processing !== 1 ? 'es' : '' }} processing ·
@@ -11,14 +11,47 @@
     </p>
   </div>
   <div class="mt-6 md:mt-0 z-10 flex items-center gap-6">
+    <button (click)="showTrackPanel.set(!showTrackPanel())"
+            class="text-on-surface-variant border border-outline-variant px-4 py-2.5 rounded-xl font-medium text-sm flex items-center gap-2 hover:bg-surface-container transition-colors">
+      <span class="material-symbols-outlined text-base">search</span>
+      {{ 'dashboard.findBatch' | translate }}
+    </button>
     <a routerLink="/upload"
        class="primary-gradient text-on-primary px-6 py-3 rounded-xl font-headline font-bold shadow-lg shadow-primary/20 flex items-center gap-2 hover:opacity-90 transition-all active:scale-[0.98] text-sm">
       <span class="material-symbols-outlined text-lg">add</span>
-      New Batch
+      {{ 'dashboard.newBatch' | translate }}
     </a>
   </div>
   <div class="absolute right-0 top-0 w-64 h-full bg-gradient-to-l from-primary/5 to-transparent pointer-events-none"></div>
 </section>
+
+<!-- Track existing batch by ID -->
+@if (showTrackPanel()) {
+  <section class="bg-surface-container rounded-xl p-5 mb-6 flex flex-col sm:flex-row gap-3 items-start sm:items-center border border-outline-variant">
+    <span class="material-symbols-outlined text-secondary shrink-0">manage_search</span>
+    <div class="flex-1 min-w-0">
+      <p class="text-sm font-medium text-on-surface mb-1">{{ 'dashboard.trackTitle' | translate }}</p>
+      <p class="text-xs text-on-surface-variant">{{ 'dashboard.trackSubtitle' | translate }}</p>
+    </div>
+    <div class="flex gap-2 w-full sm:w-auto">
+      <input [value]="trackIdInput()"
+             (input)="trackIdInput.set($any($event.target).value)"
+             type="text"
+             placeholder="{{ 'dashboard.trackPlaceholder' | translate }}"
+             class="flex-1 sm:w-80 bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:ring-1 focus:ring-primary"/>
+      <button (click)="importBatch()"
+              [disabled]="isTracking() || !trackIdInput().trim()"
+              class="primary-gradient text-on-primary px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50 shrink-0 flex items-center gap-1">
+        @if (isTracking()) {
+          <span class="material-symbols-outlined text-base animate-spin">progress_activity</span>
+        } @else {
+          <span class="material-symbols-outlined text-base">add</span>
+        }
+        {{ 'dashboard.trackAdd' | translate }}
+      </button>
+    </div>
+  </section>
+}
 
 <!-- Stats -->
 <section class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
@@ -26,37 +59,37 @@
     <div class="flex justify-between items-start mb-4">
       <span class="material-symbols-outlined text-primary bg-primary-fixed p-2 rounded-lg">analytics</span>
     </div>
-    <p class="text-xs font-medium text-on-surface-variant uppercase tracking-widest mb-1">Total Batches</p>
+    <p class="text-xs font-medium text-on-surface-variant uppercase tracking-widest mb-1">{{ 'dashboard.stats.total' | translate }}</p>
     <p class="text-3xl font-headline font-extrabold text-primary">{{ stats().total }}</p>
   </div>
   <div class="bg-surface-container-lowest p-6 rounded-xl ghost-border">
     <div class="flex justify-between items-start mb-4">
       <span class="material-symbols-outlined text-tertiary bg-tertiary-fixed p-2 rounded-lg">verified</span>
       @if (stats().completed > 0) {
-        <span class="text-[10px] font-bold text-tertiary bg-tertiary-fixed-dim/30 px-2 py-0.5 rounded-full">Done</span>
+        <span class="text-[10px] font-bold text-tertiary bg-tertiary-fixed-dim/30 px-2 py-0.5 rounded-full">{{ 'dashboard.stats.done' | translate }}</span>
       }
     </div>
-    <p class="text-xs font-medium text-on-surface-variant uppercase tracking-widest mb-1">Completed</p>
+    <p class="text-xs font-medium text-on-surface-variant uppercase tracking-widest mb-1">{{ 'dashboard.stats.completed' | translate }}</p>
     <p class="text-3xl font-headline font-extrabold text-primary">{{ stats().completed }}</p>
   </div>
   <div class="bg-surface-container-lowest p-6 rounded-xl ghost-border">
     <div class="flex justify-between items-start mb-4">
       <span class="material-symbols-outlined text-on-tertiary-fixed-variant bg-tertiary-fixed-dim p-2 rounded-lg">progress_activity</span>
       @if (hasActiveJobs()) {
-        <span class="text-[10px] font-bold text-on-tertiary-fixed-variant bg-tertiary-fixed-dim px-2 py-0.5 rounded-full">Active</span>
+        <span class="text-[10px] font-bold text-on-tertiary-fixed-variant bg-tertiary-fixed-dim px-2 py-0.5 rounded-full">{{ 'dashboard.stats.active' | translate }}</span>
       }
     </div>
-    <p class="text-xs font-medium text-on-surface-variant uppercase tracking-widest mb-1">In Progress</p>
+    <p class="text-xs font-medium text-on-surface-variant uppercase tracking-widest mb-1">{{ 'dashboard.stats.inProgress' | translate }}</p>
     <p class="text-3xl font-headline font-extrabold text-primary">{{ stats().processing + stats().pending }}</p>
   </div>
   <div class="bg-surface-container-lowest p-6 rounded-xl ghost-border">
     <div class="flex justify-between items-start mb-4">
       <span class="material-symbols-outlined text-error bg-error-container p-2 rounded-lg">error</span>
       @if (stats().failed > 0) {
-        <span class="text-[10px] font-bold text-error bg-error-container/30 px-2 py-0.5 rounded-full">Needs attention</span>
+        <span class="text-[10px] font-bold text-error bg-error-container/30 px-2 py-0.5 rounded-full">{{ 'dashboard.stats.needsAttention' | translate }}</span>
       }
     </div>
-    <p class="text-xs font-medium text-on-surface-variant uppercase tracking-widest mb-1">Failed</p>
+    <p class="text-xs font-medium text-on-surface-variant uppercase tracking-widest mb-1">{{ 'dashboard.stats.failed' | translate }}</p>
     <p class="text-3xl font-headline font-extrabold text-primary">{{ stats().failed }}</p>
   </div>
 </section>
@@ -64,11 +97,11 @@
 <!-- Recent Batches -->
 <div class="bg-surface-container-lowest rounded-xl ghost-border overflow-hidden">
   <div class="px-6 py-5 border-b border-outline-variant/10 flex items-center justify-between bg-surface-container-low/50">
-    <h2 class="font-headline font-bold text-on-surface">Recent Batches</h2>
+    <h2 class="font-headline font-bold text-on-surface">{{ 'dashboard.recentBatches' | translate }}</h2>
     <a routerLink="/upload"
        class="text-xs font-bold text-primary hover:underline flex items-center gap-1">
       <span class="material-symbols-outlined text-sm">add</span>
-      New batch
+      {{ 'dashboard.newBatch' | translate }}
     </a>
   </div>
 
@@ -76,11 +109,11 @@
     <table class="w-full text-left">
       <thead class="bg-surface-container-low">
         <tr class="text-[10px] font-bold text-secondary uppercase tracking-widest">
-          <th class="px-6 py-4">Batch ID</th>
-          <th class="px-6 py-4">Template</th>
-          <th class="px-6 py-4">Status</th>
-          <th class="px-6 py-4">Progress</th>
-          <th class="px-6 py-4">Created</th>
+          <th class="px-6 py-4">{{ 'dashboard.table.batchId' | translate }}</th>
+          <th class="px-6 py-4">{{ 'dashboard.table.template' | translate }}</th>
+          <th class="px-6 py-4">{{ 'dashboard.table.status' | translate }}</th>
+          <th class="px-6 py-4">{{ 'dashboard.table.progress' | translate }}</th>
+          <th class="px-6 py-4">{{ 'dashboard.table.created' | translate }}</th>
           <th class="px-6 py-4"></th>
         </tr>
       </thead>
@@ -120,10 +153,11 @@
               <span class="text-xs text-on-surface-variant">{{ relativeTime(batch.createdAt) }}</span>
             </td>
             <td class="px-6 py-4 text-right">
-              <button class="p-1.5 rounded-lg hover:bg-surface-container-high transition-colors text-on-surface-variant"
-                      title="View batch details">
+              <a [routerLink]="['/batches', batch.batchId]"
+                 class="p-1.5 rounded-lg hover:bg-surface-container-high transition-colors text-on-surface-variant inline-flex"
+                 title="View batch details">
                 <span class="material-symbols-outlined text-lg">chevron_right</span>
-              </button>
+              </a>
             </td>
           </tr>
         }
@@ -133,9 +167,9 @@
             <td colspan="6" class="px-6 py-16 text-center">
               <div class="flex flex-col items-center gap-3">
                 <span class="material-symbols-outlined text-4xl text-outline">inbox</span>
-                <p class="font-headline font-bold text-on-surface-variant">No batches yet</p>
+                <p class="font-headline font-bold text-on-surface-variant">{{ 'dashboard.empty.title' | translate }}</p>
                 <a routerLink="/upload"
-                   class="text-sm font-semibold text-primary hover:underline">Create your first batch →</a>
+                   class="text-sm font-semibold text-primary hover:underline">{{ 'dashboard.empty.action' | translate }}</a>
               </div>
             </td>
           </tr>

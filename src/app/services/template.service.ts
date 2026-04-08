@@ -23,6 +23,16 @@ export class TemplateService {
     return this.http.put<Template>(`/api/extraction/templates/${id}`, body);
   }
 
+  uploadSample(templateId: string, file: File): Observable<Template> {
+    const form = new FormData();
+    form.append('file', file, file.name);
+    return this.http.post<Template>(`/api/extraction/templates/${templateId}/sample`, form);
+  }
+
+  downloadSample(templateId: string): Observable<Blob> {
+    return this.http.get(`/api/extraction/templates/${templateId}/sample`, { responseType: 'blob' });
+  }
+
   saveTemplate(template: Template, fields: CreateTemplateRequest['fields']): Observable<Template> {
     const body: CreateTemplateRequest = {
       name: template.name,

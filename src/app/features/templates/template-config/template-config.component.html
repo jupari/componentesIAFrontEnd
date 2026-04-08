@@ -41,22 +41,82 @@
           <span class="material-symbols-outlined text-primary">visibility</span>
           <span class="font-headline font-semibold text-sm">Sample Document</span>
         </div>
-        <button class="flex items-center gap-2 px-3 py-1.5 bg-surface-container-lowest rounded-lg text-xs font-medium text-primary border border-primary/20 hover:bg-primary/5 transition-colors">
-          <span class="material-symbols-outlined text-sm">upload_file</span>
-          Upload Sample
-        </button>
-      </div>
-      <div class="flex-1 p-8 flex items-center justify-center overflow-y-auto">
-        <div class="w-full max-w-lg aspect-[1/1.414] bg-surface-container-lowest shadow-2xl rounded-sm flex items-center justify-center relative ghost-border">
-          <!-- Drop zone overlay -->
-          <div class="absolute inset-0 rounded-sm flex flex-col items-center justify-center p-6 text-center bg-secondary-container/5 border-2 border-dashed border-primary/20">
-            <div class="w-16 h-16 bg-primary-container/20 rounded-full flex items-center justify-center mb-4">
-              <span class="material-symbols-outlined text-3xl text-primary">cloud_upload</span>
-            </div>
-            <h3 class="font-headline text-lg font-bold text-primary mb-1">Drop files here</h3>
-            <p class="text-sm text-secondary font-medium">Or click to browse your workspace</p>
-          </div>
+        <div class="flex items-center gap-2">
+          @if (sampleFile()) {
+            <button type="button" (click)="removeSample()"
+                    class="flex items-center gap-1 px-3 py-1.5 bg-error-container/40 rounded-lg text-xs font-medium text-error hover:bg-error-container/60 transition-colors">
+              <span class="material-symbols-outlined text-sm">delete</span>
+              Remove
+            </button>
+          }
+          <button type="button" (click)="openFilePicker()"
+                  class="flex items-center gap-2 px-3 py-1.5 bg-surface-container-lowest rounded-lg text-xs font-medium text-primary border border-primary/20 hover:bg-primary/5 transition-colors">
+            <span class="material-symbols-outlined text-sm">upload_file</span>
+            {{ sampleFile() ? 'Replace' : 'Upload Sample' }}
+          </button>
         </div>
+      </div>
+
+      <!-- Hidden file input -->
+      <input #sampleInput type="file" accept=".pdf,.png,.jpg,.jpeg,.webp"
+             class="hidden" (change)="onFileSelected($event)" />
+
+      <div class="flex-1 p-8 flex items-center justify-center overflow-y-auto">
+
+        @if (sampleFile()) {
+          <!-- File preview -->
+          <div class="w-full max-w-lg flex flex-col gap-3">
+            <!-- Filename chip -->
+            <div class="flex items-center gap-2 px-3 py-2 bg-surface-container-lowest rounded-lg ghost-border text-xs">
+              <span class="material-symbols-outlined text-primary text-base">description</span>
+              <span class="flex-1 truncate font-medium text-on-surface">{{ sampleFile()!.name }}</span>
+              <span class="text-on-surface-variant font-mono">
+                {{ (sampleFile()!.size / 1024).toFixed(0) }} KB
+              </span>
+            </div>
+            <!-- Image preview -->
+            @if (sampleFile()!.type.startsWith('image/')) {
+              <img [src]="sampleUrl()!" [alt]="sampleFile()!.name"
+                   class="w-full rounded-lg shadow-xl ghost-border object-contain max-h-[60vh]" />
+            } @else {
+              <!-- PDF / generic file preview -->
+              <iframe [src]="sampleSafeUrl()!"
+                      class="w-full rounded-lg shadow-xl ghost-border bg-white"
+                      style="height: 60vh; border: none;"
+                      title="Sample document preview">
+              </iframe>
+            }
+          </div>
+        } @else {
+          <!-- Drop zone -->
+          <div class="w-full max-w-lg aspect-[1/1.414] bg-surface-container-lowest shadow-2xl rounded-sm flex items-center justify-center relative ghost-border cursor-pointer"
+               [class.ring-2]="isDragOver()"
+               [class.ring-primary]="isDragOver()"
+               [class.scale-[1.02]]="isDragOver()"
+               (click)="openFilePicker()"
+               (dragover)="onDragOver($event)"
+               (dragleave)="onDragLeave()"
+               (drop)="onDrop($event)">
+            <div class="absolute inset-0 rounded-sm flex flex-col items-center justify-center p-6 text-center transition-colors"
+                 [class.bg-primary-container]="isDragOver()"
+                 [class.bg-secondary-container]="!isDragOver()"
+                 style="background-opacity: 0.05;">
+              <div class="w-16 h-16 rounded-full flex items-center justify-center mb-4 transition-colors"
+                   [class.bg-primary-container]="isDragOver()"
+                   [class.bg-primary-container]="!isDragOver()">
+                <span class="material-symbols-outlined text-3xl text-primary">
+                  {{ isDragOver() ? 'file_download' : 'cloud_upload' }}
+                </span>
+              </div>
+              <h3 class="font-headline text-lg font-bold text-primary mb-1">
+                {{ isDragOver() ? 'Release to upload' : 'Drop files here' }}
+              </h3>
+              <p class="text-sm text-secondary font-medium">Or click to browse</p>
+              <p class="text-[10px] text-on-surface-variant mt-2">PDF, PNG, JPG, WEBP</p>
+            </div>
+          </div>
+        }
+
       </div>
     </section>
 

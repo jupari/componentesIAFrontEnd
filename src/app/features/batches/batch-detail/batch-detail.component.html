@@ -1,0 +1,173 @@
+@if (batchData(); as batch) {
+
+  <!-- Header -->
+  <div class="flex items-center gap-4 mb-8">
+    <a routerLink="/dashboard"
+       class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container transition-colors">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </a>
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-3 flex-wrap">
+        <h1 class="font-headline font-extrabold text-2xl text-primary tracking-tight">
+          Batch <span class="font-mono">{{ shortId(batch.batchId) }}</span>
+        </h1>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest"
+              [class]="statusPillClass(batch.status)">
+          <span class="material-symbols-outlined text-[12px]"
+                [class.animate-spin]="batch.status === 'processing'">
+            {{ statusIcon(batch.status) }}
+          </span>
+          {{ batch.status }}
+        </span>
+      </div>
+      <p class="text-xs text-on-surface-variant mt-1 font-mono">
+        Template {{ shortId(batch.templateId) }}
+        @if (batch.uploadedBy) { · {{ batch.uploadedBy }} }
+        · {{ batch.createdAt | date:'medium' }}
+      </p>
+    </div>
+
+    <a [routerLink]="['/batches', batch.batchId, 'results']"
+       class="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-on-primary bg-primary rounded-xl shadow-sm hover:opacity-90 transition-opacity shrink-0">
+      <span class="material-symbols-outlined text-sm">data_object</span>
+      View All Results
+    </a>
+  </div>
+
+  <!-- Stats row -->
+  <div class="grid grid-cols-3 gap-4 mb-8">
+    <div class="bg-surface-container-lowest rounded-xl p-5 ghost-border">
+      <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-1">Total</p>
+      <p class="text-3xl font-headline font-extrabold text-primary">{{ batch.totalDocuments }}</p>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl p-5 ghost-border">
+      <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-1">Processed</p>
+      <p class="text-3xl font-headline font-extrabold text-tertiary">{{ batch.processedDocuments }}</p>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl p-5 ghost-border">
+      <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-1">Failed</p>
+      <p class="text-3xl font-headline font-extrabold"
+         [class.text-error]="batch.failedDocuments > 0"
+         [class.text-on-surface-variant]="batch.failedDocuments === 0">
+        {{ batch.failedDocuments }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Jobs table -->
+  <div class="bg-surface-container-lowest rounded-xl ghost-border overflow-hidden">
+    <div class="px-6 py-4 border-b border-outline-variant/10 bg-surface-container-low/50 flex items-center justify-between">
+      <h2 class="font-headline font-bold text-on-surface">Jobs</h2>
+      <span class="text-[10px] font-mono text-on-surface-variant">{{ batch.jobs?.length ?? 0 }} job(s)</span>
+    </div>
+
+    @if (batch.jobs && batch.jobs.length > 0) {
+      <div class="divide-y divide-outline-variant/10">
+        @for (job of batch.jobs; track job.jobId) {
+          <div class="px-6 py-4">
+
+            <!-- Job row -->
+            <div class="flex items-center gap-4">
+              <!-- Icon -->
+              <span class="material-symbols-outlined text-2xl shrink-0"
+                    [class.text-error]="job.status === 'failed'"
+                    [class.text-tertiary]="job.status === 'completed'"
+                    [class.text-on-surface-variant]="job.status === 'pending'"
+                    [class.text-secondary]="job.status === 'processing'">
+                {{ statusIcon(job.status) }}
+              </span>
+
+              <!-- File info -->
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold text-on-surface truncate">
+                  {{ job.fileName ?? 'Unknown file' }}
+                </p>
+                <p class="text-[10px] text-on-surface-variant font-mono mt-0.5">
+                  {{ shortId(job.jobId) }} · Attempt {{ job.attempts }} · {{ job.createdAt | date:'shortTime' }}
+                </p>
+              </div>
+
+              <!-- Status pill -->
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest shrink-0"
+                    [class]="statusPillClass(job.status)">
+                {{ job.status }}
+              </span>
+
+              <!-- Actions -->
+              <div class="flex gap-2 shrink-0">
+                @if (job.status === 'failed') {
+                  <!-- Retry -->
+                  <button (click)="retryJob(job.jobId)"
+                          [disabled]="retrying()[job.jobId]"
+                          class="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-on-error-container bg-error-container/60 hover:bg-error-container transition-colors disabled:opacity-50">
+                    <span class="material-symbols-outlined text-sm"
+                          [class.animate-spin]="retrying()[job.jobId]">
+                      {{ retrying()[job.jobId] ? 'progress_activity' : 'refresh' }}
+                    </span>
+                    Retry
+                  </button>
+                  <!-- Show/hide details -->
+                  <button (click)="loadJobDetail(job.jobId)"
+                          class="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-on-surface-variant bg-surface-container hover:bg-surface-container-high transition-colors">
+                    <span class="material-symbols-outlined text-sm">info</span>
+                    Details
+                  </button>
+                }
+                @if (job.status === 'completed') {
+                  <a [routerLink]="['/batches', batch.batchId, 'jobs', job.jobId, 'result']"
+                     class="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-on-primary bg-primary hover:opacity-90 transition-opacity">
+                    <span class="material-symbols-outlined text-sm">open_in_new</span>
+                    View Result
+                  </a>
+                }
+              </div>
+            </div>
+
+            <!-- Error detail panel -->
+            @if (jobDetails()[job.jobId]; as detail) {
+              <div class="mt-3 ml-10 rounded-lg bg-error-container/20 border border-error/20 p-4 space-y-2">
+                <p class="text-[10px] font-bold uppercase tracking-widest text-error mb-2">Error Details</p>
+
+                @if (detail.errorMessage) {
+                  <div class="flex gap-2">
+                    <span class="material-symbols-outlined text-error text-base shrink-0 mt-0.5">warning</span>
+                    <p class="text-sm text-on-surface font-mono break-all">{{ detail.errorMessage }}</p>
+                  </div>
+                }
+
+                <div class="grid grid-cols-2 gap-x-6 gap-y-1 mt-2 text-xs text-on-surface-variant">
+                  @if (detail.provider) {
+                    <span>Provider: <strong class="text-on-surface">{{ detail.provider }}</strong></span>
+                  }
+                  @if (detail.model) {
+                    <span>Model: <strong class="text-on-surface">{{ detail.model }}</strong></span>
+                  }
+                  @if (detail.startedAt) {
+                    <span>Started: <strong class="text-on-surface">{{ detail.startedAt | date:'mediumTime' }}</strong></span>
+                  }
+                  @if (detail.finishedAt) {
+                    <span>Finished: <strong class="text-on-surface">{{ detail.finishedAt | date:'mediumTime' }}</strong></span>
+                  }
+                  <span>Attempts: <strong class="text-on-surface">{{ detail.attempts }}</strong></span>
+                </div>
+              </div>
+            }
+
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="px-6 py-16 text-center">
+        <span class="material-symbols-outlined text-4xl text-outline">workspaces</span>
+        <p class="font-headline font-bold text-on-surface-variant mt-3">No jobs found for this batch</p>
+      </div>
+    }
+  </div>
+
+} @else {
+  <!-- Loading -->
+  <div class="flex flex-col items-center justify-center h-64 gap-4">
+    <span class="material-symbols-outlined text-4xl text-outline animate-pulse">hourglass_top</span>
+    <p class="font-headline font-bold text-on-surface-variant">Loading batch…</p>
+  </div>
+}

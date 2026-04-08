@@ -1,0 +1,163 @@
+{
+  "app": {
+    "tagline": "Document Intelligence"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "uploadBatch": "Upload Batch",
+    "templates": "Templates",
+    "usersAndRoles": "Users & Roles",
+    "signOut": "Sign Out"
+  },
+  "login": {
+    "tagline": "Precise Document Intelligence",
+    "usernameLabel": "Username or Email",
+    "usernamePlaceholder": "name@company.com",
+    "usernameRequired": "Username or email is required.",
+    "passwordLabel": "Password",
+    "passwordMinLength": "Password must be at least 6 characters.",
+    "loginButton": "Authenticate Access",
+    "invalidCredentials": "Invalid credentials. Please try again."
+  },
+  "dashboard": {
+    "systemNominal": "System Nominal",
+    "processingActive": "Processing Active",
+    "newBatch": "New Batch",
+    "stats": {
+      "total": "Total Batches",
+      "completed": "Completed",
+      "inProgress": "In Progress",
+      "failed": "Failed",
+      "done": "Done",
+      "active": "Active",
+      "needsAttention": "Needs attention"
+    },
+    "recentBatches": "Recent Batches",
+    "table": {
+      "batchId": "Batch ID",
+      "template": "Template",
+      "status": "Status",
+      "progress": "Progress",
+      "created": "Created"
+    },
+    "empty": {
+      "title": "No batches yet",
+      "action": "Create your first batch →"
+    },
+    "findBatch": "Find Batch",
+    "trackTitle": "Track an existing batch",
+    "trackSubtitle": "Enter the UUID of a batch created from another session or tool to add it to your dashboard.",
+    "trackPlaceholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "trackAdd": "Add"
+  },
+  "upload": {
+    "title": "Ingest New Dataset",
+    "subtitle": "Initialize a new processing batch by selecting a schema template and uploading your source documentation. Our AI will automatically map values to your specified JSON structure.",
+    "batchConfig": "Batch Configuration",
+    "processingTemplate": "Processing Template",
+    "selectTemplate": "Select a template…",
+    "selectedTemplate": "Selected template",
+    "workflow": "Async Workflow",
+    "dropTitle": "Drop files here to ingest",
+    "dropRelease": "Release to add files",
+    "dropSubtitle": "PDF or images (JPEG, PNG, WebP, TIFF). Max 20MB per file.",
+    "browseFiles": "Browse Files",
+    "queue": "Queue",
+    "invalid": "invalid",
+    "clearAll": "Clear all",
+    "processing": "Processing…",
+    "launchBatch": "Launch Batch"
+  },
+  "users": {
+    "title": "User Management",
+    "subtitle": "Configure access roles and reviewer permissions for the extraction engine.",
+    "inviteUser": "Invite User",
+    "stats": {
+      "total": "Total Users",
+      "active": "Active",
+      "admins": "Admins"
+    },
+    "registeredReviewers": "Registered Reviewers",
+    "searchPlaceholder": "Search by name or email…",
+    "table": {
+      "reviewer": "Reviewer",
+      "email": "Email",
+      "role": "Role",
+      "lastLogin": "Last Login",
+      "status": "Status"
+    },
+    "active": "Active",
+    "inactive": "Inactive",
+    "noMatch": "No users match your search",
+    "showing": "Showing"
+  },
+  "templates": {
+    "title": "Templates Library",
+    "subtitle": "Manage the extraction schemas used to process your documents.",
+    "newTemplate": "New Template",
+    "table": {
+      "name": "Name",
+      "fields": "Fields",
+      "created": "Created",
+      "actions": "Actions"
+    },
+    "empty": {
+      "title": "No templates yet",
+      "action": "Create your first template →"
+    },
+    "configure": "Configure",
+    "delete": "Delete"
+  },
+  "templateConfig": {
+    "newTitle": "New Template",
+    "editTitle": "Edit Template",
+    "nameLabel": "Template Name",
+    "namePlaceholder": "e.g. Standard Invoice",
+    "fields": "Extraction Fields",
+    "addField": "Add Field",
+    "save": "Save Template",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "sampleDoc": "Sample Document",
+    "field": {
+      "label": "Label",
+      "key": "Key",
+      "type": "Type",
+      "description": "Description",
+      "required": "Required",
+      "remove": "Remove field"
+    }
+  },
+  "batches": {
+    "title": "Batch Detail",
+    "back": "Back",
+    "status": "Status",
+    "created": "Created",
+    "template": "Template",
+    "documents": "Documents",
+    "jobs": "Jobs",
+    "table": {
+      "jobId": "Job ID",
+      "file": "File",
+      "status": "Status",
+      "created": "Created",
+      "actions": "Actions"
+    },
+    "empty": "No jobs in this batch",
+    "viewResults": "View Results"
+  },
+  "results": {
+    "title": "Extraction Result",
+    "back": "Back",
+    "file": "File",
+    "status": "Status",
+    "template": "Template",
+    "fields": "Fields",
+    "json": "JSON",
+    "raw": "Raw Text",
+    "copy": "Copy",
+    "copied": "Copied",
+    "download": "Download",
+    "noData": "No extraction data available"
+  }
+}

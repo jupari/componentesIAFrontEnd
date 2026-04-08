@@ -1,16 +1,16 @@
 <!-- Page header -->
 <div class="flex items-end justify-between mb-8 flex-wrap gap-4">
   <div>
-    <h2 class="font-headline font-extrabold text-3xl text-primary tracking-tight">User Management</h2>
+    <h2 class="font-headline font-extrabold text-3xl text-primary tracking-tight">{{ 'users.title' | translate }}</h2>
     <p class="text-on-surface-variant text-sm mt-1">
-      Configure access roles and reviewer permissions for the extraction engine.
+      {{ 'users.subtitle' | translate }}
     </p>
   </div>
   @if (isAdmin()) {
     <button (click)="inviteUser()"
             class="flex items-center gap-2 primary-gradient text-on-primary px-5 py-2.5 rounded-xl shadow-lg font-semibold text-sm hover:opacity-90 transition-opacity">
       <span class="material-symbols-outlined text-[20px]">person_add</span>
-      Invite User
+      {{ 'users.inviteUser' | translate }}
     </button>
   }
 </div>
@@ -18,15 +18,15 @@
 <!-- Stats -->
 <section class="grid grid-cols-3 gap-4 mb-8">
   <div class="bg-surface-container-lowest p-5 rounded-xl ghost-border">
-    <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Total Users</p>
+    <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">{{ 'users.stats.total' | translate }}</p>
     <p class="text-3xl font-headline font-extrabold text-primary">{{ stats().total }}</p>
   </div>
   <div class="bg-surface-container-lowest p-5 rounded-xl ghost-border">
-    <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Active</p>
+    <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">{{ 'users.stats.active' | translate }}</p>
     <p class="text-3xl font-headline font-extrabold text-tertiary">{{ stats().active }}</p>
   </div>
   <div class="bg-surface-container-lowest p-5 rounded-xl ghost-border">
-    <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Admins</p>
+    <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">{{ 'users.stats.admins' | translate }}</p>
     <p class="text-3xl font-headline font-extrabold text-secondary">{{ stats().admins }}</p>
   </div>
 </section>
@@ -35,12 +35,12 @@
 <div class="bg-surface-container-lowest rounded-2xl ghost-border overflow-hidden">
   <!-- Search bar -->
   <div class="px-6 py-4 bg-surface-container-low/60 flex items-center justify-between gap-4 border-b border-outline-variant/10">
-    <h3 class="font-headline font-bold text-on-surface">Registered Reviewers</h3>
+    <h3 class="font-headline font-bold text-on-surface">{{ 'users.registeredReviewers' | translate }}</h3>
     <div class="relative w-60">
       <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
       <input [value]="search()"
              (input)="search.set($any($event.target).value)"
-             placeholder="Search by name or email…"
+             placeholder="{{ 'users.searchPlaceholder' | translate }}"
              class="w-full bg-surface-container-low rounded-full pl-9 pr-4 py-2 text-xs border-none focus:ring-2 focus:ring-primary/20 focus:outline-none" />
     </div>
   </div>
@@ -49,11 +49,11 @@
     <table class="w-full text-left">
       <thead class="bg-surface-container-low">
         <tr class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">
-          <th class="px-6 py-4">Reviewer</th>
-          <th class="px-6 py-4">Email</th>
-          <th class="px-6 py-4">Role</th>
-          <th class="px-6 py-4">Last Login</th>
-          <th class="px-6 py-4">Status</th>
+          <th class="px-6 py-4">{{ 'users.table.reviewer' | translate }}</th>
+          <th class="px-6 py-4">{{ 'users.table.email' | translate }}</th>
+          <th class="px-6 py-4">{{ 'users.table.role' | translate }}</th>
+          <th class="px-6 py-4">{{ 'users.table.lastLogin' | translate }}</th>
+          <th class="px-6 py-4">{{ 'users.table.status' | translate }}</th>
           @if (isAdmin()) {
             <th class="px-6 py-4"></th>
           }
@@ -88,11 +88,11 @@
             <td class="px-6 py-4">
               @if (user.isActive) {
                 <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-tertiary">
-                  <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Active
+                  <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>{{ 'users.active' | translate }}
                 </span>
               } @else {
                 <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">
-                  <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>Inactive
+                  <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>{{ 'users.inactive' | translate }}
                 </span>
               }
             </td>
@@ -125,7 +125,7 @@
             <td [attr.colspan]="isAdmin() ? 6 : 5" class="px-6 py-14 text-center">
               <div class="flex flex-col items-center gap-3">
                 <span class="material-symbols-outlined text-4xl text-outline">manage_accounts</span>
-                <p class="font-headline font-bold text-on-surface-variant">No users match your search</p>
+                <p class="font-headline font-bold text-on-surface-variant">{{ 'users.noMatch' | translate }}</p>
               </div>
             </td>
           </tr>

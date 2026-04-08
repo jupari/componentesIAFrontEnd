@@ -40,6 +40,16 @@ export const routes: Routes = [
           import('./features/templates/template-config/template-config.component').then(m => m.TemplateConfigComponent)
       },
       {
+        path: 'batches/:batchId',
+        loadComponent: () =>
+          import('./features/batches/batch-detail/batch-detail.component').then(m => m.BatchDetailComponent)
+      },
+      {
+        path: 'batches/:batchId/results',
+        loadComponent: () =>
+          import('./features/batches/batch-results/batch-results.component').then(m => m.BatchResultsComponent)
+      },
+      {
         path: 'batches/:batchId/jobs/:jobId/result',
         loadComponent: () =>
           import('./features/results/result-detail/result-detail.component').then(m => m.ResultDetailComponent)

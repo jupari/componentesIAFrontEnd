@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Router } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
 import { BatchService } from '../../services/batch.service';
 import { TemplateService } from '../../services/template.service';
 import { ToastService } from '../../services/toast.service';
@@ -17,10 +18,11 @@ interface QueuedFile {
 
 const MAX_FILE_SIZE_MB = 20;
 const ALLOWED_TYPES = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/tiff'];
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-upload',
-  imports: [],
+  imports: [TranslatePipe],
   templateUrl: './upload.component.html'
 })
 export class UploadComponent {
@@ -101,8 +103,11 @@ export class UploadComponent {
         this.toast.success(`Batch ${batch.batchId} created — ${files.length} document(s) queued.`);
         this.router.navigate(['/dashboard']);
       },
-      error: () => {
+      error: (err: HttpErrorResponse) => {
         this.isSubmitting.set(false);
+        const detail: string =
+          err.error?.Detailed ?? err.error?.Message ?? err.error?.message ?? err.message ?? 'Unknown error';
+        this.toast.error(`Batch creation failed: ${detail}`);
       }
     });
   }

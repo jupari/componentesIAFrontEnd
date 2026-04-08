@@ -10,7 +10,7 @@
         <span class="material-symbols-outlined text-on-primary-container text-3xl">account_balance_wallet</span>
       </div>
       <h1 class="font-headline font-extrabold text-3xl tracking-tighter text-primary uppercase">The Ledger</h1>
-      <p class="text-on-surface-variant font-medium mt-2 font-body">Precise Document Intelligence</p>
+      <p class="text-on-surface-variant font-medium mt-2 font-body">{{ 'login.tagline' | translate }}</p>
     </div>
 
     <!-- Login card -->
@@ -27,7 +27,7 @@
 
         <!-- Username / Email -->
         <div class="space-y-1">
-          <label for="userNameOrEmail" class="font-label text-sm font-semibold text-on-surface-variant tracking-wide">Username or Email</label>
+          <label for="userNameOrEmail" class="font-label text-sm font-semibold text-on-surface-variant tracking-wide">{{ 'login.usernameLabel' | translate }}</label>
           <div class="relative group">
             <input id="userNameOrEmail" type="text" formControlName="userNameOrEmail"
                    placeholder="name@company.com"
@@ -36,14 +36,14 @@
             <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-focus-within:w-full transition-all duration-300"></div>
           </div>
           @if (form.controls['userNameOrEmail'].touched && form.controls['userNameOrEmail'].invalid) {
-            <p class="text-xs text-error mt-1">Username or email is required.</p>
+            <p class="text-xs text-error mt-1">{{ 'login.usernameRequired' | translate }}</p>
           }
         </div>
 
         <!-- Password -->
         <div class="space-y-1">
           <div class="flex justify-between">
-            <label for="password" class="font-label text-sm font-semibold text-on-surface-variant tracking-wide">Password</label>
+            <label for="password" class="font-label text-sm font-semibold text-on-surface-variant tracking-wide">{{ 'login.passwordLabel' | translate }}</label>
           </div>
           <div class="relative group">
             <input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password"
@@ -56,7 +56,7 @@
             <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-focus-within:w-full transition-all duration-300"></div>
           </div>
           @if (form.controls['password'].touched && form.controls['password'].invalid) {
-            <p class="text-xs text-error mt-1">Password must be at least 6 characters.</p>
+            <p class="text-xs text-error mt-1">{{ 'login.passwordMinLength' | translate }}</p>
           }
         </div>
 
@@ -65,7 +65,7 @@
           @if (isLoading()) {
             <span class="material-symbols-outlined animate-spin text-lg">progress_activity</span>
           }
-          Authenticate Access
+          {{ 'login.loginButton' | translate }}
         </button>
       </form>
     </div>

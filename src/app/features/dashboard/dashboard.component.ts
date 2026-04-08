@@ -1,28 +1,37 @@
 import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 import { interval, Subscription, switchMap } from 'rxjs';
 import { BatchService } from '../../services/batch.service';
 import { Batch } from '../../models/batch.model';
+import { TranslatePipe } from '@ngx-translate/core';
+import { ToastService } from '../../services/toast.service';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [RouterLink],
+  imports: [RouterLink, TranslatePipe, FormsModule],
   templateUrl: './dashboard.component.html'
 })
 export class DashboardComponent implements OnInit, OnDestroy {
   private batchService = inject(BatchService);
+  private toast        = inject(ToastService);
   private pollSub?: Subscription;
 
   readonly batches = signal<Batch[]>([]);
+
+  // Track-by-ID panel
+  readonly showTrackPanel = signal(false);
+  readonly trackIdInput   = signal('');
+  readonly isTracking     = signal(false);
 
   readonly stats = computed(() => {
     const all = this.batches();
     return {
       total:      all.length,
-      completed:  all.filter(b => b.status === 'completed').length,
-      processing: all.filter(b => b.status === 'processing').length,
-      failed:     all.filter(b => b.status === 'failed').length,
-      pending:    all.filter(b => b.status === 'pending').length
+      completed:  all.filter(b => b.status?.toLowerCase() === 'completed').length,
+      processing: all.filter(b => b.status?.toLowerCase() === 'processing').length,
+      failed:     all.filter(b => b.status?.toLowerCase() === 'failed').length,
+      pending:    all.filter(b => b.status?.toLowerCase() === 'pending').length
     };
   });
 
@@ -60,7 +69,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       failed:     'bg-error-container text-on-error-container',
       partial:    'bg-secondary-container text-on-secondary-container'
     };
-    return map[status] ?? map['pending'];
+    return map[status?.toLowerCase()] ?? map['pending'];
   }
 
   statusIcon(status: string): string {
@@ -71,7 +80,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       failed:     'error',
       partial:    'warning'
     };
-    return map[status] ?? 'schedule';
+    return map[status?.toLowerCase()] ?? 'schedule';
   }
 
   relativeTime(iso: string): string {
@@ -82,6 +91,28 @@ export class DashboardComponent implements OnInit, OnDestroy {
     const h = Math.floor(m / 60);
     if (h < 24) return `${h}h ago`;
     return `${Math.floor(h / 24)}d ago`;
+  }
+
+  importBatch(): void {
+    const id = this.trackIdInput().trim();
+    if (!id) return;
+    this.isTracking.set(true);
+    this.batchService.trackBatch(id).subscribe({
+      next: batch => {
+        this.batches.update(list => {
+          const exists = list.some(b => b.batchId === batch.batchId);
+          return exists ? list.map(b => b.batchId === batch.batchId ? batch : b) : [batch, ...list];
+        });
+        this.trackIdInput.set('');
+        this.showTrackPanel.set(false);
+        this.isTracking.set(false);
+        this.toast.success(`Batch ${batch.batchId.slice(0, 8).toUpperCase()} added to dashboard.`);
+      },
+      error: () => {
+        this.isTracking.set(false);
+        this.toast.error('Batch not found. Check the ID and try again.');
+      }
+    });
   }
 }
 

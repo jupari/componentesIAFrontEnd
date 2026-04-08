@@ -1,0 +1,18 @@
+<div class="flex items-center space-x-2">
+  <button
+    (click)="switchLanguage('es')"
+    [class.active]="currentLang() === 'es'"
+    class="flex items-center justify-center w-10 h-10 rounded-full transition-colors"
+    title="Español"
+  >
+    <img src="assets/icons/es-flag.svg" alt="Español" class="w-6 h-6" />
+  </button>
+  <button
+    (click)="switchLanguage('en')"
+    [class.active]="currentLang() === 'en'"
+    class="flex items-center justify-center w-10 h-10 rounded-full transition-colors"
+    title="English"
+  >
+    <img src="assets/icons/en-flag.svg" alt="English" class="w-6 h-6" />
+  </button>
+</div>
